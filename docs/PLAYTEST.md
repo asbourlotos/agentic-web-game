@@ -5,3 +5,7 @@ Chrome, through the managed preview: completed all eight relays using visible co
 An early run exposed that it was easy to walk one cell past the pilot pad on the exact turn the echo reached its pad, then hit a locked gate. The release makes that near-miss explicit and keeps each level's instructions next to the board instead of below the controls. Retested both in Chrome.
 
 No physical phone, Safari, Firefox, file-origin storage, or audible speaker output was tested. The single-file build has no external scripts, fonts, or images. Some browsers handle storage differently when an HTML file is opened directly rather than served.
+
+## 1.0.1: Space after Hint
+
+A keyboard-focused Hint button could keep focus after being activated, so the next Space triggered the button again instead of advancing the echo. Game controls now return focus to the board after activation. Verified the rebuilt standalone edition in Chrome (served preview): click Hint, then Space advances one turn; activate Hint with Enter, then Space advances one turn; restart, move to the solid pad, click Hint, then Space syncs the circuit. Native keyboard activation of a focused button remains available.

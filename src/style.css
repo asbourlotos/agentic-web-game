@@ -4,3 +4,5 @@
 @media(max-width:570px){main{padding:0 12px}.mast{padding:0 15px}.console{display:flex;flex-direction:column;gap:10px}.play,.side{width:100%}.side{display:grid;grid-template-columns:1fr 1fr;align-items:start}.side .tips{grid-column:1/-1}.play{padding:10px}.field{min-height:0;padding:35px 7px}.intro{padding:23px 4px 18px}.intro h1{font-size:clamp(41px,11vw,65px);margin:10px 0 14px}.toolbar button{padding:8px 9px}.card{padding:10px}.pad{grid-template-columns:repeat(3,44px)}.progress button{min-width:0;font-size:13px}.field-label{font-size:12px}.status{min-height:46px}.mast{height:55px}}
 @media(max-width:350px){.side{grid-template-columns:1fr}}
 .brief{color:var(--muted);margin:0 0 12px;line-height:1.42;max-width:57ch}.tips .legend{margin-top:9px}
+
+#board:focus-visible{outline:2px solid var(--amber);outline-offset:5px;border-radius:5px}

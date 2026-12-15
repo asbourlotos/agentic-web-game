@@ -1,6 +1,8 @@
 import {LEVELS} from './levels.js';
 import {initial,apply,solve} from './engine.js';
 const $=id=>document.getElementById(id);
+// Controls can use native Space/Enter while focused; after activation resume board input.
+const focusBoard=()=>{if(!$('result').open)$('board').focus({preventScroll:true});};
 const TARGETS=[7,9,10,11,18,16,16,18];
 const STORAGE='aftershift.saves.v1';
 const glyph={S:'·',p:'○',q:'●',G:'▥',a:'◇',b:'◆',H:'▥',o:'◉','~':'≋',X:'⬡'};
@@ -56,7 +58,7 @@ function render(note=''){
 function load(i){
  if(!LEVELS[i]||!unlocked(i))return;
  if($('result').open)$('result').close();
- idx=i;level=LEVELS[i];state=initial(level);history=[];persist();render();
+ idx=i;level=LEVELS[i];state=initial(level);history=[];persist();render();focusBoard();
 }
 function move(dir){
  if(state.won||$('result').open)return;
@@ -84,13 +86,14 @@ function move(dir){
  render(changed?'Circuit synced. The gate stays open.':missed?'Echo on its pad, but you missed yours. Undo and try waiting on the solid pad.':`Turn ${n.turn}. Pilot at ${where(n.pos)}. Echo at ${where(n.trail[0])}.`);
 }
 function undo(){if(history.length){state=history.pop();render('Last turn undone.');}}
-$('undo').onclick=undo;$('restart').onclick=()=>{load(idx);render('Relay restarted.');};
+$('undo').onclick=()=>{undo();focusBoard();};$('restart').onclick=()=>{load(idx);render('Relay restarted.');};
 $('prev').onclick=()=>load(idx-1);$('next').onclick=()=>load(idx+1);
-$('hint').onclick=()=>{const plan=solve(level,state);render(plan?.length?`Try: ${plan[0]==='wait'?'wait one turn':`move ${plan[0]}`}.`:'No path from here. Try Undo or Restart.');};
-$('sound').onclick=()=>{sound=!sound;persist();render($('status').textContent);chirp();};
+$('hint').onclick=()=>{const plan=solve(level,state);render(plan?.length?`Try: ${plan[0]==='wait'?'wait one turn':`move ${plan[0]}`}.`:'No path from here. Try Undo or Restart.');focusBoard();};
+$('sound').onclick=()=>{sound=!sound;persist();render($('status').textContent);focusBoard();chirp();};
 $('continue').onclick=()=>load(idx+1<LEVELS.length?idx+1:0);
 $('dismiss').onclick=()=>$('result').close();
-$('pad').addEventListener('click',e=>{const b=e.target.closest('[data-move]');if(b)move(b.dataset.move);});
+$('result').addEventListener('close',focusBoard);
+$('pad').addEventListener('click',e=>{const b=e.target.closest('[data-move]');if(b){move(b.dataset.move);focusBoard();}});
 const keys={ArrowUp:'up',w:'up',ArrowLeft:'left',a:'left',ArrowDown:'down',s:'down',ArrowRight:'right',d:'right',' ':'wait','.' :'wait'};
 document.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.metaKey||e.altKey||$('result').open||e.repeat)return;
