@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 240">
+   <defs>
+  <linearGradient id="lantern-brass" x2=".3" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#b18159"/><stop offset="1" stop-color="#79553e"/></linearGradient>
+  <radialGradient id="lantern-glass" cx=".4" cy=".7" r=".7"><stop stop-color="#fff8d3"/><stop offset=".61" stop-color="#ffdf98"/><stop offset="1" stop-color="#dda766"/></radialGradient>
+  <linearGradient id="door-wood" x2="0" y2="1"><stop stop-color="#c4a089"/><stop offset="1" stop-color="#9e7865"/></linearGradient>
+  <linearGradient id="door-light" x2="0" y2="1"><stop stop-color="#77948f"/><stop offset="1" stop-color="#d4e7d7"/></linearGradient>
+ 
+<symbol id="i-lantern" viewBox="0 0 32 32">
+  <ellipse cx="16" cy="28.3" rx="10" ry="1.8" fill="#695343" opacity=".22"/>
+  <path d="M12.4 7.3V6a3.6 3.6 0 0 1 7.2 0v1.3" fill="none" stroke="var(--lantern-edge,#775740)" stroke-width="1.8"/>
+  <path d="M9 11.2 11.8 7h8.4l2.8 4.2-1.8 13.3 2.6 3.5H8.2l2.6-3.5Z" fill="var(--lantern-body,url(#lantern-brass))" stroke="var(--lantern-edge,#6c4b3c)" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M11.2 11.6h9.6l-1.2 12.3h-7.2Z" fill="var(--lantern-window,url(#lantern-glass))"/>
+  <path d="M16.1 13.4c.6 2.9 3 4.1 3 6.3a3.1 3.1 0 0 1-6.2 0c0-2 2.5-3.8 3.2-6.3Z" fill="#d57d44" opacity="var(--flame-opacity,1)"/>
+  <path d="M16 18.2c.5 1 1.4 1.5 1.4 2.5a1.4 1.4 0 1 1-2.8 0c0-.9 1-1.7 1.4-2.5Z" fill="#fff3c2" opacity="var(--flame-opacity,1)"/>
+  <path d="M15.9 20.6v2.6" stroke="#566174" stroke-width="1.35" stroke-linecap="round" opacity="var(--wick-opacity,0)"/>
+  <path d="M9.6 11.2h12.8m-11.3 13h9.8" stroke="var(--lantern-edge,#74513b)" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M11.8 26.2h8.4" stroke="var(--lantern-rim,#ddba85)" stroke-width=".9" stroke-linecap="round"/>
+ </symbol>
+
+    <linearGradient id="garden-sky" x2="0" y2="1"><stop stop-color="#596980"/><stop offset=".6" stop-color="#afa7b9"/><stop offset="1" stop-color="#dec9c5"/></linearGradient>
+    <linearGradient id="garden-ground" x2="0" y2="1"><stop stop-color="#80908a"/><stop offset="1" stop-color="#4d6666"/></linearGradient>
+    <linearGradient id="garden-path" x1="0" y1=".9" x2="1" y2="0"><stop stop-color="#a99f9e"/><stop offset="1" stop-color="#ded0bd"/></linearGradient>
+    <radialGradient id="garden-glow"><stop stop-color="#fff0bd" stop-opacity=".69"/><stop offset=".54" stop-color="#f5d8a0" stop-opacity=".25"/><stop offset="1" stop-color="#f5d8a0" stop-opacity="0"/></radialGradient>
+    <clipPath id="garden-frame"><rect width="500" height="240" rx="19"/></clipPath>
+    <g id="botanical" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round">
+     <path d="M0 0q-2-16-14-29M0 0q4-20 15-38M0 0l-1-40"/>
+     <path d="M-10-24q-11 0-10-8 7 0 10 8Zm17 5q9-6 13-1-6 5-13 1Zm-8-11q-8-3-8-10 6 0 8 10Zm13 0q12-2 12-9-8 1-12 9Z" fill="currentColor" stroke="none"/>
+    </g>
+    <g id="flower"><path d="M0 0q4-13 3-24" fill="none" stroke="#7a9390" stroke-width="1.3"/><path d="M0-16q-7-5-9-2 2 6 9 2Z" fill="#8ea2a0"/><path d="M3-23c-7 0-7-6-3-4 0-5 6-5 7 0 4-2 6 2 2 4-2 2-5 2-6 0Z" fill="#b9a9bf"/><circle cx="4" cy="-25" r="1" fill="#e6d4b3"/></g>
+   </defs>
+   <g clip-path="url(#garden-frame)">
+    <path d="M0 0h500v240H0Z" fill="url(#garden-sky)"/>
+    <circle cx="366" cy="61" r="65" fill="url(#garden-glow)" opacity=".66"/>
+    <path d="M376 33a26 26 0 1 0 11 39 24 24 0 0 1-11-39Z" fill="#f4e5cb"/>
+    <g fill="#f7e9d7" opacity=".76"><circle cx="61" cy="46" r="1.5"/><circle cx="109" cy="70" r="1.4"/><circle cx="146" cy="31" r="1"/><circle cx="273" cy="28" r="1.3"/><circle cx="432" cy="38" r="1.3"/><circle cx="452" cy="84" r="1.3"/><path d="m211 43 1.7 5.2 5.1 1.8-5.1 1.7-1.7 5.2-1.8-5.2-5.1-1.7 5.1-1.8Z"/><path d="m306 69 1 3.5 3.6 1-3.6 1-1 3.5-1.2-3.5-3.6-1 3.6-1Z"/></g>
+    <path d="M0 115C55 64 108 86 172 120s111 8 163-13 119-22 165 15v118H0Z" fill="#90959e"/>
+    <path d="M0 137c75-18 106-39 182-21s115 38 192 7 112-17 126 3v114H0Z" fill="#a9a8af" opacity=".65"/>
+    <path d="M0 142c63-20 122-3 169 19 67 31 108 22 158-3 45-23 125-17 173-7v89H0Z" fill="url(#garden-ground)"/>
+    <g fill="none" stroke="#d4cbcc" stroke-width="1" opacity=".4" stroke-linecap="round"><path d="M44 124q37-10 81-8m-11 18q24-1 48 5m98 9q26-1 48-9m111-5q19-3 41-1"/><path d="M16 130h17m213 19h10m91-22h16"/></g>
+    <path d="M13 240c75-49 123-57 215-39 61 12 78 2 104-17 17-13 33-19 56-21l21 7c-47 8-50 32-88 50-37 17-69 11-120 2-49-9-82-3-113 18Z" fill="url(#garden-path)"/>
+    <path d="M96 226c43-13 69-11 112-4m61-2c26 2 43-5 60-15m16-12 17-10" fill="none" stroke="#f0dfce" stroke-width="1.4" opacity=".6" stroke-linecap="round"/>
+    <g transform="translate(363 96)">
+     <circle cx="36" cy="38" r="58" fill="url(#garden-glow)" opacity=".6"/>
+     <path d="M4 71h65M9 68V35a27 27 0 0 1 54 0v33" fill="#6b6e80" stroke="#a49ba3" stroke-width="3" stroke-linejoin="round"/>
+     <path d="M16 68V35a20 20 0 0 1 40 0v33Z" fill="#e5c29b" stroke="#726171" stroke-width="1.8"/>
+     <path d="M19 67V39a17 17 0 0 1 34 0v28Z" fill="#eacfae"/>
+     <path d="M36 22v44m-16-28h32m-32 17h32m-22-32 6 8 6-8" fill="none" stroke="#a3807e" stroke-width="1.1"/>
+     <path d="m9 42 6 0m-6 10 6 0m-6 10 6 0m43-20h5m-5 10h5m-5 10h5m-8-37 4-3m-43 3-4-3m23-7V8" stroke="#c0aeb0" stroke-width="1.15"/>
+     <path d="M14 70h43m-48 6h54" stroke="#c0b29d" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g style="color:#455b60"><use href="#botanical" transform="translate(18 227) scale(1.3)"/><use href="#botanical" transform="translate(470 214) scale(1.6)"/><use href="#botanical" transform="translate(439 167) scale(.7)"/><use href="#botanical" transform="translate(88 183) scale(.72)"/></g>
+    <g style="color:#788f8b"><use href="#botanical" transform="translate(37 224) scale(.75)"/><use href="#botanical" transform="translate(455 230) scale(.8)"/><use href="#botanical" transform="translate(117 230) scale(.45)"/></g>
+    <use href="#flower" transform="translate(55 205)"/><use href="#flower" transform="translate(63 198) scale(.71)"/><use href="#flower" transform="translate(447 205) scale(1.25)"/><use href="#flower" transform="translate(456 188) scale(.73)"/>
+    <g fill="#f6e0b7"><circle cx="95" cy="168" r="1.65"/><circle cx="119" cy="155" r="1.2"/><circle cx="300" cy="166" r="1.55"/><circle cx="328" cy="150" r="1.1"/><circle cx="430" cy="184" r="1.6"/></g>
+    <circle cx="244" cy="178" r="49" fill="url(#garden-glow)" opacity=".72"/>
+    <use style="--lantern-body:#a4afba;--lantern-edge:#4a596b;--lantern-window:#cad4dd;--lantern-rim:#d3dde4;--flame-opacity:0;--wick-opacity:1" href="#i-lantern" x="157" y="160" width="37" height="37"/>
+    <use class="player-piece" href="#i-lantern" x="227" y="157" width="37" height="37"/>
+    <rect x="6" y="6" width="488" height="228" rx="14" fill="none" stroke="#f5e8da" stroke-opacity=".31"/>
+   </g>
+  </svg>
