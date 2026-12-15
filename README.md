@@ -6,6 +6,8 @@ Wake a silent observatory. Your echo occupies the square you were on three turns
 
 Eight handcrafted levels. Undo freely, use a hint if needed, or try for the shortest possible run. Cleared levels and personal records save locally. An unfinished attempt restarts on reload.
 
+**Restart relay** resets the current attempt. **Restart all** below the relay selector asks for confirmation, then clears all progress and personal records and returns to Relay 01. It keeps the sound setting.
+
 ### Run locally
 
 Requires Node.js 20 or later. No install, keys, accounts, or external assets.

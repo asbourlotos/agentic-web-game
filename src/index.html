@@ -11,7 +11,7 @@
 <div class="playhead"><div><div class="eyebrow" id="sector"></div><h2 id="level-title"></h2></div><nav aria-label="Relay navigation"><button id="prev" aria-label="Previous relay">←</button><button id="next" aria-label="Next relay">→</button></nav></div>
 <p class="brief" id="brief"></p>
 <div class="field"><div class="field-label">LOCAL TELEMETRY</div><div id="board" role="img" tabindex="0" aria-label="Relay grid"></div><div class="field-label bottom" id="board-status">READY</div></div>
-<div class="toolbar"><button id="undo">↶ Undo</button><button id="restart">⟳ Restart</button><button id="hint">◇ Hint</button></div>
+<div class="toolbar"><button id="undo">↶ Undo</button><button id="restart">⟳ Restart relay</button><button id="hint">◇ Hint</button></div>
 <div class="status" id="status" role="status" aria-live="polite"></div>
 </section>
 <aside class="side" aria-label="Flight instruments">
@@ -21,12 +21,14 @@
 </div><p>Arrows or WASD to move. Space to wait.<br><kbd>Z</kbd> undo · <kbd>R</kbd> restart</p></div>
 <div class="card readout"><div class="eyebrow">02 / FLIGHT DATA</div>
 <div class="metrics"><div><span>TURNS</span><strong id="turns">00</strong></div><div><span>TARGET</span><strong id="par">00</strong></div><div><span>BEST</span><strong id="best">—</strong></div></div>
-<div class="progress" id="progress" aria-label="Select a relay"></div></div>
+<div class="progress" id="progress" aria-label="Select a relay"></div>
+<div class="toolbar"><button id="restart-all" type="button">Restart all</button></div></div>
 <div class="card tips"><div class="eyebrow">03 / RELAY NOTES</div><div class="legend"><span><b class="legend-pilot">◆</b> You</span><span><b class="legend-echo">◈</b> Echo</span><span><b>◎</b> Pad pair</span><span><b>⬡</b> Exit</span></div></div>
 </aside>
 </div>
 <footer>AFTERSHIFT <span>·</span> A small game about being in two places at once.</footer>
 </main>
 <dialog id="result" aria-labelledby="result-title"><div class="eyebrow" id="result-label"></div><h2 id="result-title"></h2><p id="result-copy"></p><div class="toolbar"><button id="continue" class="primary">Next relay →</button><button id="dismiss">View board</button></div></dialog>
+<dialog id="reset" aria-labelledby="reset-title" aria-describedby="reset-copy"><h2 id="reset-title">Restart all relays?</h2><p id="reset-copy">This clears your progress and best turn counts on all eight relays and sends you back to Relay 01.</p><div class="toolbar"><button id="reset-cancel" type="button" autofocus>Cancel</button><button id="reset-confirm" type="button">Restart all</button></div></dialog>
 <script type="module" src="./app.js"></script>
 </body></html>

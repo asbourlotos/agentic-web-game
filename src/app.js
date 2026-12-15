@@ -2,7 +2,8 @@ import {LEVELS} from './levels.js';
 import {initial,apply,solve} from './engine.js';
 const $=id=>document.getElementById(id);
 // Controls can use native Space/Enter while focused; after activation resume board input.
-const focusBoard=()=>{if(!$('result').open)$('board').focus({preventScroll:true});};
+const modalOpen=()=>$('result').open||$('reset').open;
+const focusBoard=()=>{if(!modalOpen())$('board').focus({preventScroll:true});};
 const TARGETS=[7,9,10,11,18,16,16,18];
 const STORAGE='aftershift.saves.v1';
 const glyph={S:'·',p:'○',q:'●',G:'▥',a:'◇',b:'◆',H:'▥',o:'◉','~':'≋',X:'⬡'};
@@ -87,6 +88,14 @@ function move(dir){
 }
 function undo(){if(history.length){state=history.pop();render('Last turn undone.');}}
 $('undo').onclick=()=>{undo();focusBoard();};$('restart').onclick=()=>{load(idx);render('Relay restarted.');};
+$('restart-all').onclick=()=>$('reset').showModal();
+$('reset-cancel').onclick=()=>$('reset').close();
+$('reset-confirm').onclick=()=>{
+ for(const key of Object.keys(best))delete best[key];
+ $('reset').close();
+ load(0);
+ render('Progress reset. Start again at Relay 01.');
+};
 $('prev').onclick=()=>load(idx-1);$('next').onclick=()=>load(idx+1);
 $('hint').onclick=()=>{const plan=solve(level,state);render(plan?.length?`Try: ${plan[0]==='wait'?'wait one turn':`move ${plan[0]}`}.`:'No path from here. Try Undo or Restart.');focusBoard();};
 $('sound').onclick=()=>{sound=!sound;persist();render($('status').textContent);focusBoard();chirp();};
@@ -96,7 +105,7 @@ $('result').addEventListener('close',focusBoard);
 $('pad').addEventListener('click',e=>{const b=e.target.closest('[data-move]');if(b){move(b.dataset.move);focusBoard();}});
 const keys={ArrowUp:'up',w:'up',ArrowLeft:'left',a:'left',ArrowDown:'down',s:'down',ArrowRight:'right',d:'right',' ':'wait','.' :'wait'};
 document.addEventListener('keydown',e=>{
- if(e.ctrlKey||e.metaKey||e.altKey||$('result').open||e.repeat)return;
+ if(e.ctrlKey||e.metaKey||e.altKey||modalOpen()||e.repeat)return;
  const k=e.key.length===1?e.key.toLowerCase():e.key;
  if(k===' '&&e.target instanceof HTMLButtonElement&&e.target.matches(':focus-visible'))return;
  if(Object.hasOwn(keys,k)){e.preventDefault();move(keys[k]);}

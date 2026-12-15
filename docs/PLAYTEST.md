@@ -9,3 +9,7 @@ No physical phone, Safari, Firefox, file-origin storage, or audible speaker outp
 ## 1.0.1: Space after Hint
 
 A keyboard-focused Hint button could keep focus after being activated, so the next Space triggered the button again instead of advancing the echo. Game controls now return focus to the board after activation. Verified the rebuilt standalone edition in Chrome (served preview): click Hint, then Space advances one turn; activate Hint with Enter, then Space advances one turn; restart, move to the solid pad, click Hint, then Space syncs the circuit. Native keyboard activation of a focused button remains available.
+
+## 1.0.2: Restart all
+
+In the standalone bundle served in Chrome, opened a save with all eight relays cleared. On Relay 08, made a move and checked that cancelling Restart all preserved the attempt. Restart relay reset its turns without clearing any records. Confirming Restart all went to Relay 01 with zero turns, no records, and relays 02–08 locked. Reload preserved the reset and the sound preference. Clicking Hint and pressing Space still spent one wait turn.
