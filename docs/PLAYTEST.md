@@ -1,0 +1,7 @@
+# Playtest and verification
+
+Chrome, through the managed preview: completed all eight relays using visible controls and saw the final observatory screen. Verified arrow movement, a blocked wall and locked gate, Undo, Wait, Restart, unlocking the next relay, and persistence of a cleared score and selected relay across reload. Tested the single-file build through its own preview route and finished the opening relay with it. The turn solver independently finds a shortest solution for all eight maps; 12 engine tests pass.
+
+An early run exposed that it was easy to walk one cell past the pilot pad on the exact turn the echo reached its pad, then hit a locked gate. The release makes that near-miss explicit and keeps each level's instructions next to the board instead of below the controls. Retested both in Chrome.
+
+No physical phone, Safari, Firefox, file-origin storage, or audible speaker output was tested. The single-file build has no external scripts, fonts, or images. Some browsers handle storage differently when an HTML file is opened directly rather than served.
