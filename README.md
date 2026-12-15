@@ -1,13 +1,13 @@
 # agentic-web-game
 
-## Aftershift 2.2.2: Lantern Garden
+## Aftershift 2.3: Lantern Garden
 
 Guide a lit lantern through the garden. The matching unlit lantern is your echo, retracing where you stood a few turns ago. Meet on matching pressure plates to open doors, then head through the exit.
 
 - **Garden Trail (01–08):** Your echo follows three turns behind. Put it on a hollow pad while you stand on the matching solid pad. Later, sun tiles power timed bridges.
-- **Moonlit Garden (09–14):** Tune between a three- and five-turn delay. Tuning uses one turn without moving the pilot. Moon pairs need five; circle pairs need three. The timeline and board show where the echo will go on your next move and where it would go if you tuned instead. Start either chapter from the top of the page.
+- **Moonlit Garden (09–14):** Find your way through six compact, nine-column rooms and tune between a three- and five-turn delay. Tuning uses one turn without moving the pilot. Moon pairs need five; circle pairs need three. The timeline and board show where the echo will go on your next move and where it would go if you tuned instead. Start either chapter from the top of the page.
 
-All 14 relays are handcrafted. Undo freely, get a one-action hint, or aim for the listed turn target. Cleared levels, personal records, last selected relay, and sound save locally. An unfinished attempt restarts on reload. The save format is unchanged from 1.x: to carry over records, open the game from the same browser and origin or replace the standalone file in place where file storage is supported.
+All 14 relays are handcrafted. Undo freely, get a one-action hint, or aim for the listed turn target. Cleared levels, personal records, last selected relay, and sound save locally. An unfinished attempt restarts on reload. Garden Trail scores and earned access carry over, but the redesigned Moonlit rooms have separate turn records. To carry over saves, use the same browser and origin or replace the standalone file in place where file storage is supported.
 
 **Restart puzzle** resets the current attempt. **Restart all** asks for confirmation, clears records across both gardens, and returns to puzzle 1. It keeps the sound setting.
 

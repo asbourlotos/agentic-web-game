@@ -61,44 +61,59 @@ const maps=[
 ];
 export const DEEP_START=maps.length;
 const deep=[
- ['Moonrise','Walk onto the hollow moon first. Switch to 5 turns, then walk to the filled moon to meet your echo.',[
- '############',
- '#Su....v.JX#',
- '############']],
- ['A Longer Bridge','This bridge is farther from its sun tile. Try giving your echo more time to catch up.',[
- '###########',
- '#So....~.X#',
- '###########']],
- ['Moon and Circle','Use 5 turns for the moon plates. Switch back to 3 for the circles beyond the door.',[
- '#################',
- '#Su....vJp..q.GX#',
- '#################']],
- ['The Quiet Bend','Get over the bridge before looking for the two moon plates.',[
- '##########',
- '#S.o.....#',
- '######~###',
- '###u...###',
- '###.######',
- '##...v.JX#',
- '##########']],
- ['The Winding Path','Use 3 turns for the circle and 5 for the moon. Which pair can you get to first?',[
- '###########',
- '#S.u.#....#',
- '#.##.q.#..#',
- '#..p...#G##',
- '###.#v##..#',
- '#...#J...X#',
- '###########']],
- ['Home by Moonlight','Open both doors and cross the bridge. The blue and purple footsteps can help you decide when to switch.',[
- '###########',
- '#S...u....#',
- '#####.###.#',
- '#..o..#...#',
- '#.#v###p###',
- '#.#J.q....#',
- '#.#G#######',
- '#...~...X.#',
- '###########']]
+ ['Moonrise','Take either path around the hedge. At five turns, meet your echo on the matching moon plates.',[
+ '#########',
+ '#Su.....#',
+ '#.##....#',
+ '#....v..#',
+ '#.###.#J#',
+ '#.....#X#',
+ '#########']],
+ ['A Longer Bridge','The sun and the bridge are across the garden from each other. Give your echo five turns to catch up, then choose a path around the hedge.',[
+ '#########',
+ '#S.o....#',
+ '#..##...#',
+ '######~##',
+ '#...#...#',
+ '#X......#',
+ '#########']],
+ ['Moon and Circle','Use five turns for the moons in the first room. Beyond their door, switch back to three for the circles.',[
+ '#########',
+ '#Su.....#',
+ '#.#..v..#',
+ '####J####',
+ '#.p..q..#',
+ '#.....#G#',
+ '#######X#',
+ '#########']],
+ ['The Quiet Bend','Cross the bridge first. On the far side, look for a way around the hedge to the filled moon.',[
+ '#########',
+ '#So.....#',
+ '#.###...#',
+ '#####~###',
+ '#..u....#',
+ '#.#.##..#',
+ '#....v#J#',
+ '#######X#',
+ '#########']],
+ ['The Winding Path','The circle and moon plates share one garden. You can open their doors in either order; the hedge changes how long each route takes.',[
+ '#########',
+ '#S.u....#',
+ '#..#.#..#',
+ '#..p.qv.#',
+ '###.#####',
+ '#....GJX#',
+ '#########']],
+ ['Home by Moonlight','Open both doors before heading for the bridge. Before crossing, make sure your echo is about to step on the sun.',[
+ '#########',
+ '#S.u..v.#',
+ '#.##....#',
+ '#..p.q..#',
+ '####GJ###',
+ '#.o.....#',
+ '######~##',
+ '#X......#',
+ '#########']]
 ];
-const targets=[7,9,10,11,18,16,16,18,10,9,16,19,21,34];
+const targets=[7,9,10,11,18,16,16,18,11,15,19,26,22,32];
 export const LEVELS=[...maps,...deep].map(([name,hint,rows],i)=>({name,hint,target:targets[i],...parse(rows,i>=DEEP_START)}));

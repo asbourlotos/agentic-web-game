@@ -37,3 +37,7 @@ The player and echo now use one cube silhouette, with a solid jade player and pa
 ## 2.2.2: One lantern, two states
 
 The player is the lit lantern; the echo is the same lantern with cool glass and no flame. The board key and opening copy distinguish them without relying on hue alone. Checked both states sharing a tile and separating in Chrome, then opened the first door and finished the puzzle. All 21 tests passed.
+
+## 2.3: Compact Moonlit Garden
+
+Replaced the six Moonlit layouts with nine-column rooms (7–9 rows). The first room offers two routes around a hedge; later rooms vary the order of doors and timing of crossings. Played all six to completion in Chrome, confirmed the existing 7-turn Garden Trail score and earlier Moonlit unlock carried over, and reloaded to verify the new finale score. Tested the bundled file at an effective 375 CSS-pixel viewport: the first room's tiles were about 33px across, there was no horizontal scroll, and the on-screen move and switch buttons worked. This used a narrow browser frame, not a physical phone. All 25 automated tests passed.

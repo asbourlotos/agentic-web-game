@@ -44,7 +44,7 @@ test('tune is one stationary turn, switches to the marked forecast, and is unava
  const old=LEVELS[0], start=initial(old);
  assert.equal(apply(old,start,'tune'),start);
  const level=LEVELS[DEEP_START];
- const state=['right','right','right'].reduce((s,action)=>apply(level,s,action),initial(level));
+ const state=['right','right','right','down','down'].reduce((s,action)=>apply(level,s,action),initial(level));
  const tuned=apply(level,state,'tune');
  assert.equal(tuned.lag,5);
  assert.equal(tuned.turn,state.turn+1);
@@ -53,7 +53,7 @@ test('tune is one stationary turn, switches to the marked forecast, and is unava
  assert.notEqual(echoAt(tuned),echoAt(state,state.lag,1));
  assert.equal(apply(level,tuned,'tune').lag,3);
 });
-test('only the correct delay powers the wave and circle circuits in Deep Signal',()=>{
+test('only the correct delay powers the moon and circle plates in Moonlit Garden',()=>{
  const level=LEVELS[DEEP_START+2];
  const atPads=(echo,pilot,lag)=>{
   const trail=Array(5).fill(level.start);trail[6-lag]=level.tiles.indexOf(echo);
@@ -64,8 +64,19 @@ test('only the correct delay powers the wave and circle circuits in Deep Signal'
  assert.equal(atPads('p','q',5),0);
  assert.equal(atPads('p','q',3),1);
 });
-test('chapter two requires tuning and Crossfade forces a return to short delay',()=>{
+test('Moonrise requires tuning and Moon and Circle forces a return to three turns',()=>{
  const a=solve(LEVELS[DEEP_START]),b=solve(LEVELS[DEEP_START+2]);
  assert.equal(a.filter(m=>m==='tune').length,1);
  assert.equal(b.filter(m=>m==='tune').length,2);
+});
+
+test('all six Moonlit rooms stay within the broad nine-column playfield',()=>{
+ const rooms=LEVELS.slice(DEEP_START);
+ assert.equal(rooms.length,6);
+ for(const room of rooms){
+  assert.equal(room.w,9,room.name);
+  assert.ok(room.h>=7&&room.h<=9,room.name);
+  const rows=Array.from({length:room.h},(_,y)=>room.tiles.slice(y*room.w,(y+1)*room.w));
+  assert.ok(rows.filter(row=>row.filter(t=>t!=='#').length>=3).length>=3,room.name);
+ }
 });

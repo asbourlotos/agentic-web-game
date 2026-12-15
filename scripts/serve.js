@@ -1,6 +1,6 @@
 import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
-const files=new Map([['/',['index.html','text/html']],['/index.html',['index.html','text/html']],['/Aftershift.html',['Aftershift.html','text/html']],['/style.css',['style.css','text/css']],...['app','engine','levels'].map(s=>[`/${s}.js`,[`${s}.js`,'text/javascript']])]);
+const files=new Map([['/',['index.html','text/html']],['/index.html',['index.html','text/html']],['/Aftershift.html',['Aftershift.html','text/html']],['/style.css',['style.css','text/css']],...['app','engine','levels','progress'].map(s=>[`/${s}.js`,[`${s}.js`,'text/javascript']])]);
 const flag=name=>{const i=process.argv.indexOf(name);return i===-1?undefined:process.argv[i+1];};
 const host=flag('--host')||process.env.HOST||'127.0.0.1',port=Number(flag('--port')||process.env.PORT||4173);
 createServer(async(req,res)=>{

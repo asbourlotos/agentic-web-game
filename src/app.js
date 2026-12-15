@@ -1,10 +1,10 @@
 import {LEVELS,DEEP_START} from './levels.js';
 import {initial,apply,solve,echoAt,otherLag} from './engine.js';
+import {STORAGE,GRID_STORAGE,readProgress,isUnlocked,packProgress} from './progress.js';
 const $=id=>document.getElementById(id);
 // Controls can use native Space/Enter while focused; after activation resume board input.
 const modalOpen=()=>$('result').open||$('reset').open;
 const focusBoard=()=>{if(!modalOpen())$('board').focus({preventScroll:true});};
-const STORAGE='aftershift.saves.v1';
 const gateBits={G:1,H:2,J:4};
 const glyph={p:"○",q:"●",a:"◇",b:"◆",u:"☾",v:"☽",o:"☀","~":"≋",X:"→"};
 const plates={p:['circle',false],q:['circle',true],a:['diamond',false],b:['diamond',true],u:['moon',false],v:['moon',true]};
@@ -16,15 +16,19 @@ function icon(id,className){
  const el=document.createElementNS(svgNS,'svg'),use=document.createElementNS(svgNS,'use');
  el.setAttribute('class',className);el.setAttribute('aria-hidden','true');use.setAttribute('href','#i-'+id);el.append(use);return el;
 }
-const getSave=()=>{try{return JSON.parse(localStorage.getItem(STORAGE))||{}}catch{return {}}};
-const saved=getSave();
-const best=Object.fromEntries(Object.entries(saved.best??{}).filter(([k,v])=>Number.isInteger(+k)&&+k>=0&&+k<LEVELS.length&&Number.isInteger(v)&&v>0));
-let sound=saved.sound===true;
-let idx=0;
-const unlocked=i=>i===0||i===DEEP_START||Boolean(best[i-1]);
-if(Number.isInteger(saved.idx)&&saved.idx>=0&&saved.idx<LEVELS.length&&unlocked(saved.idx))idx=saved.idx;
+const getSave=key=>{try{return JSON.parse(localStorage.getItem(key))||{}}catch{return {}}};
+const saved=readProgress(getSave(STORAGE),getSave(GRID_STORAGE));
+const {best,legacyMoonlit}=saved;
+let {sound,idx}=saved;
+const unlocked=i=>isUnlocked(i,best,legacyMoonlit);
 let level=LEVELS[idx],state=initial(level),history=[],audio;
-function persist(){try{localStorage.setItem(STORAGE,JSON.stringify({idx,best,sound}));}catch{/* playable without storage */}}
+function persist(){
+ const {previous,grid}=packProgress({idx,best,legacyMoonlit,sound});
+ try{
+  localStorage.setItem(STORAGE,JSON.stringify(previous));
+  localStorage.setItem(GRID_STORAGE,JSON.stringify(grid));
+ }catch{/* playable without storage */}
+}
 function chirp(freq=470,end=freq*1.25,seconds=.10){
  if(!sound)return;
  try{
@@ -167,7 +171,7 @@ $('undo').onclick=()=>{undo();focusBoard();};$('restart').onclick=()=>{load(idx)
 $('restart-all').onclick=()=>$('reset').showModal();
 $('reset-cancel').onclick=()=>$('reset').close();
 $('reset-confirm').onclick=()=>{
- for(const key of Object.keys(best))delete best[key];
+ for(const records of [best,legacyMoonlit])for(const key of Object.keys(records))delete records[key];
  $('reset').close();
  load(0);
  render('Both gardens reset. You’re back at puzzle 1.');
