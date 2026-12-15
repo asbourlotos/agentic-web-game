@@ -145,3 +145,7 @@ footer span{padding:0 3px}
 
 /* Both pieces use the same lantern. Only the glass and the flame change. */
 .echo-piece{--lantern-body:#a4afba;--lantern-edge:#4a596b;--lantern-window:#cad4dd;--lantern-rim:#d3dde4;--flame-opacity:0;--wick-opacity:1}
+
+.shelf-link{margin-left:auto;margin-right:12px;color:var(--green);font-size:14px;font-weight:650;padding:11px 5px;border-radius:6px;white-space:nowrap}
+.shelf-link:hover{text-decoration:underline}
+@media(max-width:350px){.shelf-link{margin-right:4px;font-size:12px}.brand{font-size:18px}#sound{font-size:12px;padding-inline:8px}}

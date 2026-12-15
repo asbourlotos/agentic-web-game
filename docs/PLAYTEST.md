@@ -41,3 +41,7 @@ The player is the lit lantern; the echo is the same lantern with cool glass and 
 ## 2.3: Compact Moonlit Garden
 
 Replaced the six Moonlit layouts with nine-column rooms (7–9 rows). The first room offers two routes around a hedge; later rooms vary the order of doors and timing of crossings. Played all six to completion in Chrome, confirmed the existing 7-turn Garden Trail score and earlier Moonlit unlock carried over, and reloaded to verify the new finale score. Tested the bundled file at an effective 375 CSS-pixel viewport: the first room's tiles were about 33px across, there was no horizontal scroll, and the on-screen move and switch buttons worked. This used a narrow browser frame, not a physical phone. All 25 automated tests passed.
+
+## Game Shelf
+
+Checked the homepage cover and navigated into Lantern Garden and back through All games in desktop Chrome. Made a turn from the new game location. Repeated navigation on the portable build served locally and verified that the bundled game loaded and linked back to its own shelf. The game rules and 25 tests are unchanged.

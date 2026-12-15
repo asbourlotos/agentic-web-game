@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {LEVELS,DEEP_START} from '../src/levels.js';
-import {initial,apply,solve,parse,echoAt,otherLag} from '../src/engine.js';
+import {LEVELS,DEEP_START} from '../src/games/lantern-garden/levels.js';
+import {initial,apply,solve,parse,echoAt,otherLag} from '../src/games/lantern-garden/engine.js';
 test('invalid actions and walls do not spend a turn',()=>{
  const l=LEVELS[0], s=initial(l);
  assert.equal(apply(l,s,'up'),s);

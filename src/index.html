@@ -3,145 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A garden puzzle for you and the echo that follows your footsteps.">
-<meta name="theme-color" content="#eeeee9">
-<title>Aftershift · Lantern Garden</title>
-<link rel="stylesheet" href="./style.css">
+<meta name="description" content="A small collection of original games you can play in your browser.">
+<meta name="theme-color" content="#efeee8">
+<title>Game Shelf</title>
+<link rel="stylesheet" href="./shelf.css">
 </head>
-<body id="top">
-<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
- <defs>
-  <linearGradient id="lantern-brass" x2=".3" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#b18159"/><stop offset="1" stop-color="#79553e"/></linearGradient>
-  <radialGradient id="lantern-glass" cx=".4" cy=".7" r=".7"><stop stop-color="#fff8d3"/><stop offset=".61" stop-color="#ffdf98"/><stop offset="1" stop-color="#dda766"/></radialGradient>
-  <linearGradient id="door-wood" x2="0" y2="1"><stop stop-color="#c4a089"/><stop offset="1" stop-color="#9e7865"/></linearGradient>
-  <linearGradient id="door-light" x2="0" y2="1"><stop stop-color="#77948f"/><stop offset="1" stop-color="#d4e7d7"/></linearGradient>
- </defs>
- <symbol id="i-lantern" viewBox="0 0 32 32">
-  <ellipse cx="16" cy="28.3" rx="10" ry="1.8" fill="#695343" opacity=".22"/>
-  <path d="M12.4 7.3V6a3.6 3.6 0 0 1 7.2 0v1.3" fill="none" stroke="var(--lantern-edge,#775740)" stroke-width="1.8"/>
-  <path d="M9 11.2 11.8 7h8.4l2.8 4.2-1.8 13.3 2.6 3.5H8.2l2.6-3.5Z" fill="var(--lantern-body,url(#lantern-brass))" stroke="var(--lantern-edge,#6c4b3c)" stroke-width="1.2" stroke-linejoin="round"/>
-  <path d="M11.2 11.6h9.6l-1.2 12.3h-7.2Z" fill="var(--lantern-window,url(#lantern-glass))"/>
-  <path d="M16.1 13.4c.6 2.9 3 4.1 3 6.3a3.1 3.1 0 0 1-6.2 0c0-2 2.5-3.8 3.2-6.3Z" fill="#d57d44" opacity="var(--flame-opacity,1)"/>
-  <path d="M16 18.2c.5 1 1.4 1.5 1.4 2.5a1.4 1.4 0 1 1-2.8 0c0-.9 1-1.7 1.4-2.5Z" fill="#fff3c2" opacity="var(--flame-opacity,1)"/>
-  <path d="M15.9 20.6v2.6" stroke="#566174" stroke-width="1.35" stroke-linecap="round" opacity="var(--wick-opacity,0)"/>
-  <path d="M9.6 11.2h12.8m-11.3 13h9.8" stroke="var(--lantern-edge,#74513b)" stroke-width="1.3" stroke-linecap="round"/>
-  <path d="M11.8 26.2h8.4" stroke="var(--lantern-rim,#ddba85)" stroke-width=".9" stroke-linecap="round"/>
- </symbol>
- <symbol id="i-circle" viewBox="0 0 32 32"><circle cx="16" cy="16" r="8.1" stroke="currentColor" stroke-width="3"/></symbol>
- <symbol id="i-diamond" viewBox="0 0 32 32"><path d="m16 6 10 10-10 10L6 16Z" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/></symbol>
- <symbol id="i-moon" viewBox="0 0 32 32"><path d="M21.5 6.7A10 10 0 1 0 25.8 21a9.6 9.6 0 0 1-4.3-14.3Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></symbol>
- <symbol id="i-sun" viewBox="0 0 32 32"><g stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><circle cx="16" cy="16" r="5.9" fill="#edd5a5"/><path d="M16 4.5v2.8m0 17.4v2.8M4.5 16h2.8m17.4 0h2.8m-19.7-8.2 2 2m12.4 12.4 2 2m0-16.4-2 2m-12.4 12.4-2 2"/></g></symbol>
- <symbol id="i-door" viewBox="0 0 32 32">
-  <path d="M5.8 27.8V14a10.2 10.2 0 0 1 20.4 0v13.8Z" fill="#b2aaa0" stroke="#736873" stroke-width="1.2"/>
-  <path d="M9 27.6V14a7 7 0 0 1 14 0v13.6Z" fill="url(#door-wood)" stroke="#786052" stroke-width="1.15"/>
-  <path d="M13 12.9v11.5m5.1-13.6v13.6" stroke="#836353" stroke-width=".8" opacity=".72"/>
-  <circle cx="19.9" cy="20.6" r="1.4" fill="#f8e3ae" stroke="#846c51" stroke-width=".55"/>
-  <path d="M5 28h22" stroke="#746970" stroke-width="1.7" stroke-linecap="round"/>
- </symbol>
- <symbol id="i-open" viewBox="0 0 32 32">
-  <path d="M5.8 27.8V14a10.2 10.2 0 0 1 20.4 0v13.8Z" fill="#aab6af" stroke="#58736d" stroke-width="1.2"/>
-  <path d="M9 27.6V14a7 7 0 0 1 14 0v13.6Z" fill="url(#door-light)" stroke="#55716a" stroke-width="1.15"/>
-  <path d="M13.8 14.5 8.3 11.8v15.6l5.5 2.9Z" fill="#9b7a67" stroke="#745d53" stroke-width="1"/>
-  <path d="M16 24.9h5m-3-1.6h1.7" stroke="#e6efdf" stroke-width="1.2" stroke-linecap="round"/>
- </symbol>
- <symbol id="i-exit" viewBox="0 0 32 32">
-  <path d="M6.7 27.4v-13a9.3 9.3 0 0 1 18.6 0v13Z" fill="#fff" fill-opacity=".27" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-  <path d="M11.6 18.1h8.6m-3.4-3.4 3.4 3.4-3.4 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
- </symbol>
- <symbol id="i-bridge" viewBox="0 0 32 32"><path d="M7.1 6.1h17.8v19.8H7.1Z" rx="2" fill="#cdb69a" stroke="#786655" stroke-width="1.15"/><path d="M7.3 11h17.4m-17.4 5h17.4m-17.4 5h17.4" stroke="#ad9276" stroke-width="1.2"/><path d="M8.4 5.1v21.8m15.2-21.8v21.8" stroke="#8c745e" stroke-width="2.1" stroke-linecap="round"/></symbol>
- <symbol id="i-foot" viewBox="0 0 32 32"><path d="M8 18c0-3 2-5 4.1-4.4 2.6.7 2.1 3.5 1.3 5.8-.7 2.3-2.7 4.6-4.5 3.9C7.4 22.7 7.6 20 8 18Zm10.8-6.8c.5-3 2.5-5.2 4.5-4.3 2.2 1 1.8 3.4 1 5.7-.7 2.1-2.4 4.2-4.1 3.7-1.4-.4-1.9-2.7-1.4-5.1Z" fill="currentColor"/></symbol>
-</svg>
-<header class="mast">
- <a class="brand" href="#top"><svg aria-hidden="true"><use href="#i-lantern"/></svg> Aftershift</a>
- <button id="sound" type="button" aria-pressed="false">Sound off</button>
-</header>
-<main>
- <section class="hero">
-  <div class="hero-copy"><p class="kicker">A puzzle about following your own footsteps</p><h1>Lantern Garden</h1><p>Guide your lit lantern through the garden. The unlit lantern is your echo: it follows the same path a few turns behind. Meet on matching plates to open the way.</p></div>
-  <svg class="garden-art" viewBox="0 0 500 240" aria-hidden="true">
-   <defs>
-    <linearGradient id="garden-sky" x2="0" y2="1"><stop stop-color="#596980"/><stop offset=".6" stop-color="#afa7b9"/><stop offset="1" stop-color="#dec9c5"/></linearGradient>
-    <linearGradient id="garden-ground" x2="0" y2="1"><stop stop-color="#80908a"/><stop offset="1" stop-color="#4d6666"/></linearGradient>
-    <linearGradient id="garden-path" x1="0" y1=".9" x2="1" y2="0"><stop stop-color="#a99f9e"/><stop offset="1" stop-color="#ded0bd"/></linearGradient>
-    <radialGradient id="garden-glow"><stop stop-color="#fff0bd" stop-opacity=".69"/><stop offset=".54" stop-color="#f5d8a0" stop-opacity=".25"/><stop offset="1" stop-color="#f5d8a0" stop-opacity="0"/></radialGradient>
-    <clipPath id="garden-frame"><rect width="500" height="240" rx="19"/></clipPath>
-    <g id="botanical" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round">
-     <path d="M0 0q-2-16-14-29M0 0q4-20 15-38M0 0l-1-40"/>
-     <path d="M-10-24q-11 0-10-8 7 0 10 8Zm17 5q9-6 13-1-6 5-13 1Zm-8-11q-8-3-8-10 6 0 8 10Zm13 0q12-2 12-9-8 1-12 9Z" fill="currentColor" stroke="none"/>
-    </g>
-    <g id="flower"><path d="M0 0q4-13 3-24" fill="none" stroke="#7a9390" stroke-width="1.3"/><path d="M0-16q-7-5-9-2 2 6 9 2Z" fill="#8ea2a0"/><path d="M3-23c-7 0-7-6-3-4 0-5 6-5 7 0 4-2 6 2 2 4-2 2-5 2-6 0Z" fill="#b9a9bf"/><circle cx="4" cy="-25" r="1" fill="#e6d4b3"/></g>
-   </defs>
-   <g clip-path="url(#garden-frame)">
-    <path d="M0 0h500v240H0Z" fill="url(#garden-sky)"/>
-    <circle cx="366" cy="61" r="65" fill="url(#garden-glow)" opacity=".66"/>
-    <path d="M376 33a26 26 0 1 0 11 39 24 24 0 0 1-11-39Z" fill="#f4e5cb"/>
-    <g fill="#f7e9d7" opacity=".76"><circle cx="61" cy="46" r="1.5"/><circle cx="109" cy="70" r="1.4"/><circle cx="146" cy="31" r="1"/><circle cx="273" cy="28" r="1.3"/><circle cx="432" cy="38" r="1.3"/><circle cx="452" cy="84" r="1.3"/><path d="m211 43 1.7 5.2 5.1 1.8-5.1 1.7-1.7 5.2-1.8-5.2-5.1-1.7 5.1-1.8Z"/><path d="m306 69 1 3.5 3.6 1-3.6 1-1 3.5-1.2-3.5-3.6-1 3.6-1Z"/></g>
-    <path d="M0 115C55 64 108 86 172 120s111 8 163-13 119-22 165 15v118H0Z" fill="#90959e"/>
-    <path d="M0 137c75-18 106-39 182-21s115 38 192 7 112-17 126 3v114H0Z" fill="#a9a8af" opacity=".65"/>
-    <path d="M0 142c63-20 122-3 169 19 67 31 108 22 158-3 45-23 125-17 173-7v89H0Z" fill="url(#garden-ground)"/>
-    <g fill="none" stroke="#d4cbcc" stroke-width="1" opacity=".4" stroke-linecap="round"><path d="M44 124q37-10 81-8m-11 18q24-1 48 5m98 9q26-1 48-9m111-5q19-3 41-1"/><path d="M16 130h17m213 19h10m91-22h16"/></g>
-    <path d="M13 240c75-49 123-57 215-39 61 12 78 2 104-17 17-13 33-19 56-21l21 7c-47 8-50 32-88 50-37 17-69 11-120 2-49-9-82-3-113 18Z" fill="url(#garden-path)"/>
-    <path d="M96 226c43-13 69-11 112-4m61-2c26 2 43-5 60-15m16-12 17-10" fill="none" stroke="#f0dfce" stroke-width="1.4" opacity=".6" stroke-linecap="round"/>
-    <g transform="translate(363 96)">
-     <circle cx="36" cy="38" r="58" fill="url(#garden-glow)" opacity=".6"/>
-     <path d="M4 71h65M9 68V35a27 27 0 0 1 54 0v33" fill="#6b6e80" stroke="#a49ba3" stroke-width="3" stroke-linejoin="round"/>
-     <path d="M16 68V35a20 20 0 0 1 40 0v33Z" fill="#e5c29b" stroke="#726171" stroke-width="1.8"/>
-     <path d="M19 67V39a17 17 0 0 1 34 0v28Z" fill="#eacfae"/>
-     <path d="M36 22v44m-16-28h32m-32 17h32m-22-32 6 8 6-8" fill="none" stroke="#a3807e" stroke-width="1.1"/>
-     <path d="m9 42 6 0m-6 10 6 0m-6 10 6 0m43-20h5m-5 10h5m-5 10h5m-8-37 4-3m-43 3-4-3m23-7V8" stroke="#c0aeb0" stroke-width="1.15"/>
-     <path d="M14 70h43m-48 6h54" stroke="#c0b29d" stroke-width="2" stroke-linecap="round"/>
-    </g>
-    <g style="color:#455b60"><use href="#botanical" transform="translate(18 227) scale(1.3)"/><use href="#botanical" transform="translate(470 214) scale(1.6)"/><use href="#botanical" transform="translate(439 167) scale(.7)"/><use href="#botanical" transform="translate(88 183) scale(.72)"/></g>
-    <g style="color:#788f8b"><use href="#botanical" transform="translate(37 224) scale(.75)"/><use href="#botanical" transform="translate(455 230) scale(.8)"/><use href="#botanical" transform="translate(117 230) scale(.45)"/></g>
-    <use href="#flower" transform="translate(55 205)"/><use href="#flower" transform="translate(63 198) scale(.71)"/><use href="#flower" transform="translate(447 205) scale(1.25)"/><use href="#flower" transform="translate(456 188) scale(.73)"/>
-    <g fill="#f6e0b7"><circle cx="95" cy="168" r="1.65"/><circle cx="119" cy="155" r="1.2"/><circle cx="300" cy="166" r="1.55"/><circle cx="328" cy="150" r="1.1"/><circle cx="430" cy="184" r="1.6"/></g>
-    <circle cx="244" cy="178" r="49" fill="url(#garden-glow)" opacity=".72"/>
-    <use class="echo-piece" href="#i-lantern" x="157" y="160" width="37" height="37"/>
-    <use class="player-piece" href="#i-lantern" x="227" y="157" width="37" height="37"/>
-    <rect x="6" y="6" width="488" height="228" rx="14" fill="none" stroke="#f5e8da" stroke-opacity=".31"/>
-   </g>
-  </svg>
+<body>
+<header class="mast wrap"><a href="./index.html" class="wordmark"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="7" width="24" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 16h6m-3-3v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="21.5" cy="14" r="1.2" fill="currentColor"/><circle cx="23.5" cy="18" r="1.2" fill="currentColor"/></svg> Game Shelf</a><span>Original browser games</span></header>
+<main class="wrap">
+ <section class="intro" aria-labelledby="hero-title">
+  <p class="eyebrow">Pick something to play</p>
+  <h1 id="hero-title">The Game Shelf</h1>
+  <p>Small, original games that open right in your browser. No account, no install.</p>
  </section>
- <nav class="chapters" aria-label="Choose a garden">
-  <button type="button" id="chapter-original"><svg class="player-piece" aria-hidden="true"><use href="#i-lantern"/></svg><span><strong>Garden Trail</strong><small>8 puzzles · Start here</small></span></button>
-  <button type="button" id="chapter-deep"><svg aria-hidden="true"><use href="#i-moon"/></svg><span><strong>Moonlit Garden</strong><small>6 compact puzzles · Change the echo’s pace</small></span></button>
- </nav>
- <div class="layout">
-  <section class="play card" aria-labelledby="level-title">
-   <div class="playhead"><div><p class="kicker" id="sector"></p><h2 id="level-title"></h2></div><nav aria-label="Puzzle navigation"><button id="prev" aria-label="Previous puzzle">←</button><button id="next" aria-label="Next puzzle">→</button></nav></div>
-   <p class="brief" id="brief"></p>
-   <div class="field"><div class="board-key"><span><svg class="player-piece" aria-hidden="true"><use href="#i-lantern"/></svg> You (lit)</span><span><svg class="echo-piece" aria-hidden="true"><use href="#i-lantern"/></svg> Echo (unlit)</span><span id="board-status"></span></div><div id="board" role="img" tabindex="0" aria-label="Puzzle board"></div></div>
-   <div class="status" id="status" role="status" aria-live="polite"></div>
-   <div class="controls">
-    <div id="pad" class="pad" aria-label="Movement controls"><button class="up" data-move="up" aria-label="Move up">↑</button><button class="left" data-move="left" aria-label="Move left">←</button><button class="wait" data-move="wait">Wait</button><button class="right" data-move="right" aria-label="Move right">→</button><button class="down" data-move="down" aria-label="Move down">↓</button></div>
-    <div class="actions"><button id="tune" class="tune" type="button" hidden></button><button id="hint">Get a hint</button><button id="undo">Undo</button><button id="restart">Restart puzzle</button><p class="shortcuts">Arrow keys or WASD to move. Space to wait.<br>Z to undo · R to restart<span id="tune-key" hidden> · T to change pace</span></p></div>
-   </div>
-   <details id="timeline-panel" class="trace-panel" hidden><summary>See your last five steps</summary><ol id="timeline" class="timeline" aria-label="Recent positions"></ol><p id="forecast"></p></details>
-  </section>
-  <aside class="side">
-   <section class="card guide" aria-labelledby="guide-title">
-    <h2 id="guide-title">How to play</h2>
-    <ol><li><strong>Leave a trail.</strong> Move or wait. Your echo follows the squares you stood on, starting three turns behind.</li><li><strong>Meet on matching plates.</strong> Step on the filled shape while your echo stands on the matching hollow shape. The door stays open.</li><li><strong>Find the exit.</strong> Open all the doors, then walk through the arch with an arrow.</li></ol>
-    <p class="moon-note" id="moon-note" hidden><strong>In the moonlight:</strong> Change pace to look five turns back, or switch back to three. It takes one turn and you stay put. Circle plates need 3; moon plates need 5.</p>
-    <details><summary>What do the symbols mean?</summary><dl>
-     <div><dt><svg aria-hidden="true" class="plate filled"><use href="#i-circle"/></svg><svg aria-hidden="true" class="plate"><use href="#i-circle"/></svg></dt><dd>Filled plate for you. Hollow plate for your echo.</dd></div>
-     <div><dt><svg aria-hidden="true"><use href="#i-door"/></svg><svg aria-hidden="true"><use href="#i-open"/></svg></dt><dd>Closed door and open door.</dd></div>
-     <div><dt><svg aria-hidden="true"><use href="#i-sun"/></svg><svg aria-hidden="true"><use href="#i-bridge"/></svg></dt><dd>Step onto the bridge just as your echo reaches the sun tile.</dd></div>
-     <div><dt><svg aria-hidden="true"><use href="#i-exit"/></svg></dt><dd>The exit. It opens once every pair has lit up.</dd></div>
-    </dl></details>
-   </section>
-   <section class="card readout" aria-labelledby="trail-title">
-    <h2 id="trail-title">Your progress</h2>
-    <div class="metrics"><div><span>Turns</span><strong id="turns">0</strong></div><div><span>Goal</span><strong id="par">–</strong></div><div><span>Best</span><strong id="best">–</strong></div></div>
-    <div class="progress" id="progress" aria-label="Choose a puzzle"></div>
-    <button id="restart-all" type="button">Restart all</button>
-   </section>
-  </aside>
- </div>
- <footer>Aftershift <span>·</span> Lantern Garden</footer>
+ <section aria-labelledby="shelf-title">
+  <div class="section-title"><h2 id="shelf-title">On the shelf</h2></div>
+  <div class="shelf">
+   <!-- To list another game, copy this article and point its link to that game's folder. -->
+   <article class="game" aria-labelledby="lantern-title">
+    <img src="./art/lantern-garden.svg" alt="" width="500" height="240" class="cover">
+    <div class="game-info">
+     <ul class="tags" aria-label="Game details"><li>Turn-based puzzle</li><li>14 levels</li></ul>
+     <h3 id="lantern-title">Lantern Garden</h3>
+     <p>Leave a trail for your unlit echo. Meet it on matching plates to open doors and find your way through two gardens.</p>
+     <a class="play" href="./games/lantern-garden/index.html">Play Lantern Garden <span aria-hidden="true">→</span></a>
+    </div>
+   </article>
+  </div>
+ </section>
 </main>
-<dialog id="result" aria-labelledby="result-title"><p class="kicker" id="result-label"></p><h2 id="result-title"></h2><p id="result-copy"></p><div class="dialog-actions"><button id="continue" class="primary">Next puzzle →</button><button id="dismiss">See the board</button></div></dialog>
-<dialog id="reset" aria-labelledby="reset-title" aria-describedby="reset-copy"><h2 id="reset-title">Start over?</h2><p id="reset-copy">This clears your progress and best scores in both gardens and takes you back to puzzle 1.</p><div class="dialog-actions"><button id="reset-cancel" type="button" autofocus>Cancel</button><button id="reset-confirm" type="button">Restart all</button></div></dialog>
-<script type="module" src="./app.js"></script>
+<footer class="wrap">More games will join the shelf as they’re made.</footer>
 </body>
 </html>

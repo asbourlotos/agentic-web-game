@@ -1,4 +1,6 @@
-# agentic-web-game
+# Game Shelf
+
+A small collection of original browser games. The homepage at `/` links to each playable game.
 
 ## Aftershift 2.3: Lantern Garden
 
@@ -21,7 +23,9 @@ npm run build
 npm run dev
 ```
 
-Open http://localhost:4173. To create the stand-alone file, run `npm run build:offline` and open `dist/Aftershift.html` in a browser. Keep it on the same local path if you rely on file-based browser storage (where supported).
+Open http://localhost:4173 for the shelf, then select **Play Lantern Garden**. The game’s **All games** link returns to the shelf.
+
+For an offline copy, run `npm run build:offline`. Open `dist/portable/index.html` to use the shelf with no local server, or `dist/Aftershift.html` for Lantern Garden on its own. Keep the same local game path if you rely on file-based browser storage (where supported).
 
 - Arrow keys or WASD: move. Space or period: wait. On-screen arrows and the center dot also work.
 - Z or Undo: revert one valid turn. R or Restart puzzle: reset this puzzle.
@@ -29,6 +33,10 @@ Open http://localhost:4173. To create the stand-alone file, run `npm run build:o
 - Hint: reveal one productive next move, or suggest undoing.
 - Sound defaults off. Original tones are synthesized in-browser; artwork is CSS and typography. No external assets.
 
-### Source
+### Add a game
 
-`src/engine.js` holds pure deterministic rules and a breadth-first solver. `src/levels.js` holds maps. `src/app.js` renders the game and manages input and local records. `test/engine.test.js` verifies the shortest path for every stage and covers rules that are easy to misunderstand. [Research & direction](docs/RESEARCH.md) · [Playtest notes](docs/PLAYTEST.md)
+Place each new game in `src/games/<game-slug>/` with its own `index.html`. Add a card to `src/index.html`, artwork to `src/art/` if needed, and the new game and asset routes to `scripts/serve.js`. Use a distinct local storage key per game. If it should ship in the portable edition, add its bundled build to `scripts/offline.js`.
+
+### Lantern Garden source
+
+Under `src/games/lantern-garden/`, `engine.js` holds pure deterministic rules and a breadth-first solver. `levels.js` holds maps. `app.js` renders the game and manages input and local records. `test/engine.test.js` verifies the shortest path for every stage and covers rules that are easy to misunderstand. [Research & direction](docs/RESEARCH.md) · [Playtest notes](docs/PLAYTEST.md)

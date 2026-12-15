@@ -1,0 +1,29 @@
+:root{color-scheme:light;--paper:#efeee8;--ink:#303a35;--muted:#505c54;--edge:#d7dcd2;--green:#365749;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);background:radial-gradient(ellipse at 82% 0,#e1e8df 0,transparent 35rem),var(--paper);font:16px/1.55 system-ui,sans-serif}
+.wrap{width:min(1090px,100%);margin:auto;padding-inline:24px}
+.mast{min-height:69px;display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--edge)}
+.mast>span{font-size:13px;color:var(--muted)}
+.wordmark{display:inline-flex;align-items:center;gap:7px;color:var(--green);text-decoration:none;font:700 19px var(--serif)}
+.wordmark svg{width:32px;height:32px}
+.intro{padding:43px 0 31px}
+.eyebrow{color:var(--green);font-weight:700;font-size:14px;margin:0}
+.intro h1{font:600 clamp(44px,8vw,84px)/.98 var(--serif);letter-spacing:-.055em;margin:7px 0 13px}
+.intro p:last-child{margin:0;color:var(--muted);max-width:48ch}
+.section-title{display:flex;align-items:center;gap:14px;margin:0 0 12px}
+.section-title::after{content:"";height:1px;background:var(--edge);flex:1}
+h2,h3{font-family:var(--serif);line-height:1.1;letter-spacing:-.025em}
+h2{margin:0;font-size:22px}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:16px}
+.game{background:#f8f7f2;border:1px solid var(--edge);border-radius:18px;overflow:hidden;box-shadow:0 6px 20px #4257470d;display:flex;flex-direction:column}
+.cover{display:block;width:100%;height:auto;aspect-ratio:500/240;object-fit:cover;background:#84938c}
+.game-info{padding:16px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.game-info h3{font-size:29px;margin:7px 0 6px}
+.game-info p{margin:0 0 16px;color:var(--muted)}
+.tags{margin:0;padding:0;list-style:none;display:flex;gap:6px;flex-wrap:wrap}
+.tags li{font-weight:650;font-size:12px;background:#e8ece4;color:#405b4e;padding:3px 8px;border-radius:12px}
+.play{align-self:flex-start;display:inline-flex;gap:12px;align-items:center;min-height:44px;margin-top:auto;padding:8px 13px;border-radius:9px;background:var(--green);color:#fffdf5;text-decoration:none;font-weight:650}
+.play:hover{background:#294638}
+a:focus-visible{outline:3px solid #675679;outline-offset:3px}
+footer.wrap{color:var(--muted);font-size:14px;padding-block:23px 28px}
+@media(max-width:520px){.wrap{padding-inline:15px}.mast{min-height:57px}.intro{padding-top:29px}.game-info{padding:14px}}

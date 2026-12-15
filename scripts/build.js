@@ -1,4 +1,6 @@
-import {cp,mkdir} from 'node:fs/promises';
-await mkdir('dist',{recursive:true});
-await cp('src','dist',{recursive:true});
+import {cp,mkdir,rm} from 'node:fs/promises';
+const source=new URL('../src/',import.meta.url), output=new URL('../dist/',import.meta.url);
+await rm(output,{recursive:true,force:true});
+await mkdir(output,{recursive:true});
+await cp(source,output,{recursive:true});
 console.log('Static build ready in dist/');

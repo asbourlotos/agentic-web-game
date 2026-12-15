@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readProgress,packProgress,isUnlocked} from '../src/progress.js';
+import {readProgress,packProgress,isUnlocked} from '../src/games/lantern-garden/progress.js';
 
 test('legacy Moonlit unlocks carry over without passing old scores off as new records',()=>{
  const progress=readProgress({idx:10,sound:true,best:{0:7,8:10,9:9}});
