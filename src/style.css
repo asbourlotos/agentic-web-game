@@ -63,9 +63,9 @@ main,.mast{width:min(1100px,100%);margin:auto;padding-inline:24px}
 .cell.tile-X.open{box-shadow:inset 0 0 0 2px #8da798;background:#e8eee0}
 .token{width:77%;height:77%;z-index:2;filter:drop-shadow(0 1px .65px #4a4a4440)}
 .cell.pilot .tile-icon,.cell.echo .tile-icon{width:52%;height:52%;bottom:0;right:0;opacity:.8}
-.cell.pilot .keeper,.cell.echo .ghost{transform:translate(-10%,-7%)}
-.cell.pilot.echo .keeper{width:64%;height:64%;transform:translate(-19%,-13%)}
-.cell.pilot.echo .ghost{width:62%;height:62%;transform:translate(30%,22%)}
+.cell.pilot .player-piece,.cell.echo .echo-piece{transform:translate(-8%,-7%)}
+.cell.pilot.echo .player-piece{width:65%;height:65%;transform:translate(-24%,-19%)}
+.cell.pilot.echo .echo-piece{width:65%;height:65%;transform:translate(24%,19%)}
 .trail-marker{z-index:1;width:44%;height:44%;bottom:1px;left:1px;border-radius:50%;background:#f5f7f7;color:#4a627b;border:1px solid currentColor}
 .trail-marker.tuned{left:auto;right:1px;color:#69527e;transform:rotate(30deg)}
 .status{margin:7px 0;min-height:44px;color:#404e4d;font-size:15px}
@@ -142,3 +142,6 @@ footer span{padding:0 3px}
 .cell.wall:nth-child(3n+2)::after{transform:rotate(16deg) scale(.85);opacity:.43}
 .cell.plate-lit{box-shadow:inset 0 0 0 2px #9db2a3;background:#e7eee3}
 @media(max-width:510px){.cell.wall::after{opacity:.42}.door-badge{border-width:0}}
+
+.player-piece{--block-fill:#71a28f;--block-edge:#27554a;--block-top:#b9d9c7;--block-side:#487c6b}
+.echo-piece{--block-fill:#efeaf5;--block-edge:#695382;--block-top:#fbf8ff;--block-side:#ded4ec;--block-dash:2.75 1.6}

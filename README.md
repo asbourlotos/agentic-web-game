@@ -1,8 +1,8 @@
 # agentic-web-game
 
-## Aftershift 2.2: Lantern Garden
+## Aftershift 2.2.1: Lantern Garden
 
-Carry a lantern through a garden with an echo that follows your past footsteps. Meet on matching pressure plates to open doors, then head through the exit.
+Guide a solid block through a garden. The outlined block is your echo, retracing where you stood a few turns ago. Meet on matching pressure plates to open doors, then head through the exit.
 
 - **Garden Trail (01–08):** Your echo follows three turns behind. Put it on a hollow pad while you stand on the matching solid pad. Later, sun tiles power timed bridges.
 - **Moonlit Garden (09–14):** Tune between a three- and five-turn delay. Tuning uses one turn without moving the pilot. Moon pairs need five; circle pairs need three. The timeline and board show where the echo will go on your next move and where it would go if you tuned instead. Start either chapter from the top of the page.

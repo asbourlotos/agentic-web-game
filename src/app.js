@@ -95,8 +95,8 @@ function render(note=''){
   }else if(symbols[t])c.append(icon(symbols[t],'tile-icon'));
   if(showTrail&&i===imminent)c.append(icon('foot','trail-marker'));
   if(showTrail&&i===alternate)c.append(icon('foot','trail-marker tuned'));
-  if(i===state.pos)c.append(icon('lantern','token keeper'));
-  if(i===echo)c.append(icon('echo','token ghost'));
+  if(i===state.pos)c.append(icon('block','token player-piece'));
+  if(i===echo)c.append(icon('block','token echo-piece'));
   c.setAttribute('aria-hidden','true');board.append(c);
   if(!'#.S'.includes(t))features.push(`${labels[t]} at ${where(i)}${openTile(t)?' (open)':''}`);
  });

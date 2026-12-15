@@ -13,7 +13,6 @@
  <defs>
   <linearGradient id="lantern-brass" x2=".3" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#b18159"/><stop offset="1" stop-color="#79553e"/></linearGradient>
   <radialGradient id="lantern-glass" cx=".4" cy=".7" r=".7"><stop stop-color="#fff8d3"/><stop offset=".61" stop-color="#ffdf98"/><stop offset="1" stop-color="#dda766"/></radialGradient>
-  <linearGradient id="ghost-veil" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#fffaff"/><stop offset=".6" stop-color="#e8e0f5"/><stop offset="1" stop-color="#b5a6ce"/></linearGradient>
   <linearGradient id="door-wood" x2="0" y2="1"><stop stop-color="#c4a089"/><stop offset="1" stop-color="#9e7865"/></linearGradient>
   <linearGradient id="door-light" x2="0" y2="1"><stop stop-color="#77948f"/><stop offset="1" stop-color="#d4e7d7"/></linearGradient>
  </defs>
@@ -27,13 +26,11 @@
   <path d="M9.6 11.2h12.8m-11.3 13h9.8" stroke="#74513b" stroke-width="1.3" stroke-linecap="round"/>
   <path d="M11.8 26.2h8.4" stroke="#ddba85" stroke-width=".9" stroke-linecap="round"/>
  </symbol>
- <symbol id="i-echo" viewBox="0 0 32 32">
-  <ellipse cx="16" cy="28.7" rx="10" ry="1.5" fill="#665781" opacity=".17"/>
-  <path d="M5.2 22.6c1.6-2.3 1.4-3.9 1.4-7.2C6.6 8.7 11 5 16.8 5c5.7 0 9.1 4.1 9.1 10.5 0 3.7.9 6 2 7.2-2.8 3.5-4.6 1.1-6.5 1.1-1.7 0-2.5 3.3-5.4 2.8-2.1-.4-2.1-2.7-4.1-2.7-1.8 0-2.2 1.4-4.4 1.1-1-.2-1.8-1-2.3-2.4Z" fill="url(#ghost-veil)" stroke="#76648f" stroke-width="1.25" stroke-linejoin="round"/>
-  <path d="M9.2 14.1c.5-3.8 2.7-6.3 5.5-6.6" fill="none" stroke="#fffcff" stroke-width="1.7" stroke-linecap="round"/>
-  <ellipse cx="13.2" cy="15.2" rx="1.25" ry="1.65" fill="#514461"/><ellipse cx="19.9" cy="15.2" rx="1.25" ry="1.65" fill="#514461"/>
-  <path d="M15.3 19.1q1.3 1.35 2.6 0" fill="none" stroke="#665674" stroke-width="1" stroke-linecap="round"/>
-  <path d="M10.3 18.7h1.4m10 0h1.4" stroke="#bb88ac" stroke-width="1.2" stroke-linecap="round" opacity=".76"/>
+ <symbol id="i-block" viewBox="0 0 32 32">
+  <path d="M16 3.6 27.8 10.3v11.4L16 28.4 4.2 21.7V10.3Z" fill="var(--block-fill,#518575)" stroke="var(--block-edge,#2b5d51)" stroke-width="1.8" stroke-dasharray="var(--block-dash,none)" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M16 3.6 27.8 10.3 16 17 4.2 10.3Z" fill="var(--block-top,#a8c9b5)" opacity=".9"/>
+  <path d="M16 17 27 10.8v10.4L16 27.6Z" fill="var(--block-side,#427162)" opacity=".8"/>
+  <path d="M5.3 10.9 16 17l10.7-6.1M16 17v10.2" fill="none" stroke="var(--block-edge,#2b5d51)" stroke-width="1.1" stroke-linecap="round"/>
  </symbol>
  <symbol id="i-circle" viewBox="0 0 32 32"><circle cx="16" cy="16" r="8.1" stroke="currentColor" stroke-width="3"/></symbol>
  <symbol id="i-diamond" viewBox="0 0 32 32"><path d="m16 6 10 10-10 10L6 16Z" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/></symbol>
@@ -65,7 +62,7 @@
 </header>
 <main>
  <section class="hero">
-  <div class="hero-copy"><p class="kicker">A puzzle about following your own footsteps</p><h1>Lantern Garden</h1><p>You carry the lantern. Your little echo follows the path you took a few turns ago. Work together to open the way.</p></div>
+  <div class="hero-copy"><p class="kicker">A puzzle about following your own footsteps</p><h1>Lantern Garden</h1><p>Guide your block through the garden. The outlined block is your echo: it’s you, a few turns behind. Stand on matching plates to open the way.</p></div>
   <svg class="garden-art" viewBox="0 0 500 240" aria-hidden="true">
    <defs>
     <linearGradient id="garden-sky" x2="0" y2="1"><stop stop-color="#596980"/><stop offset=".6" stop-color="#afa7b9"/><stop offset="1" stop-color="#dec9c5"/></linearGradient>
@@ -104,21 +101,21 @@
     <use href="#flower" transform="translate(55 205)"/><use href="#flower" transform="translate(63 198) scale(.71)"/><use href="#flower" transform="translate(447 205) scale(1.25)"/><use href="#flower" transform="translate(456 188) scale(.73)"/>
     <g fill="#f6e0b7"><circle cx="95" cy="168" r="1.65"/><circle cx="119" cy="155" r="1.2"/><circle cx="300" cy="166" r="1.55"/><circle cx="328" cy="150" r="1.1"/><circle cx="430" cy="184" r="1.6"/></g>
     <circle cx="244" cy="178" r="49" fill="url(#garden-glow)" opacity=".72"/>
-    <use href="#i-echo" x="152" y="155" width="47" height="47"/>
-    <use href="#i-lantern" x="221" y="151" width="49" height="49"/>
+    <use class="echo-piece" href="#i-block" x="157" y="160" width="37" height="37"/>
+    <use class="player-piece" href="#i-block" x="227" y="157" width="37" height="37"/>
     <rect x="6" y="6" width="488" height="228" rx="14" fill="none" stroke="#f5e8da" stroke-opacity=".31"/>
    </g>
   </svg>
  </section>
  <nav class="chapters" aria-label="Choose a garden">
-  <button type="button" id="chapter-original"><svg aria-hidden="true"><use href="#i-lantern"/></svg><span><strong>Garden Trail</strong><small>8 puzzles · Start here</small></span></button>
+  <button type="button" id="chapter-original"><svg class="player-piece" aria-hidden="true"><use href="#i-block"/></svg><span><strong>Garden Trail</strong><small>8 puzzles · Start here</small></span></button>
   <button type="button" id="chapter-deep"><svg aria-hidden="true"><use href="#i-moon"/></svg><span><strong>Moonlit Garden</strong><small>6 puzzles · Change the echo’s pace</small></span></button>
  </nav>
  <div class="layout">
   <section class="play card" aria-labelledby="level-title">
    <div class="playhead"><div><p class="kicker" id="sector"></p><h2 id="level-title"></h2></div><nav aria-label="Puzzle navigation"><button id="prev" aria-label="Previous puzzle">←</button><button id="next" aria-label="Next puzzle">→</button></nav></div>
    <p class="brief" id="brief"></p>
-   <div class="field"><div class="board-key"><span><svg aria-hidden="true"><use href="#i-lantern"/></svg> You</span><span><svg aria-hidden="true"><use href="#i-echo"/></svg> Your echo</span><span id="board-status"></span></div><div id="board" role="img" tabindex="0" aria-label="Puzzle board"></div></div>
+   <div class="field"><div class="board-key"><span><svg class="player-piece" aria-hidden="true"><use href="#i-block"/></svg> You</span><span><svg class="echo-piece" aria-hidden="true"><use href="#i-block"/></svg> Your echo</span><span id="board-status"></span></div><div id="board" role="img" tabindex="0" aria-label="Puzzle board"></div></div>
    <div class="status" id="status" role="status" aria-live="polite"></div>
    <div class="controls">
     <div id="pad" class="pad" aria-label="Movement controls"><button class="up" data-move="up" aria-label="Move up">↑</button><button class="left" data-move="left" aria-label="Move left">←</button><button class="wait" data-move="wait">Wait</button><button class="right" data-move="right" aria-label="Move right">→</button><button class="down" data-move="down" aria-label="Move down">↓</button></div>

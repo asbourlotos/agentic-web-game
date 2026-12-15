@@ -29,3 +29,7 @@ Inspected the redesigned desktop Chrome view and finished the first puzzle via o
 ## 2.2: A softer garden
 
 Redrew the illustration, lantern, echo, doors, bridge, footprints, and wall tiles with a softer sage and slate palette. Kept darker puzzle symbols against lighter path tiles. Matching plates now highlight when their door opens; the footprint previews stay off the simplest puzzles. Compared the redesigned board visually in desktop Chrome, completed the first puzzle, and checked both footprint previews and the five-turn switch in Moonlit Garden. All 21 tests passed. No changes to the levels, movement rules, or save format.
+
+## 2.2.1: Matching blocks
+
+The player and echo now use one cube silhouette, with a solid jade player and pale outlined echo. Both are visible when they share a square. Updated the board key, banner, and opening explanation to use that same visual vocabulary. Checked the two pieces on one square and on separate squares in desktop Chrome, then completed the first puzzle. All 21 tests passed; no puzzle or save changes.
