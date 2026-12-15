@@ -19,3 +19,9 @@ In the standalone bundle served in Chrome, opened a save with all eight relays c
 The six new relays form a second chapter, available immediately. The first version of the tuner only showed the current delay; predicting a switch from the board alone was difficult, so the controls now show both destinations and a six-slot history. Wave circuits require five turns, circles in the new chapter require three, and bridges use the active delay. The last two layouts were revised after solver runs found unreachable pad combinations.
 
 Played all six new relays and the original opener through the packaged single HTML file in desktop Chrome (served over the preview origin). Verified tuning via button and keyboard, hint, undo, the chapter selector, next-relay unlock, finale, one mid-chapter reload with a record, and both restart options. The earlier browser's sound preference carried over; moving a standalone HTML file between paths/browsers was not tested. No physical phone or alternate browser was used. Twenty-one automated checks include shortest legal completions for every relay.
+
+## 2.1: Lantern Garden
+
+Reframed the same puzzles as a lantern keeper and its echo opening matching doors. Illustrated lantern and ghost pieces, distinct open/closed doors, filled and hollow plates, and a marked exit replace the console symbols. Board coaching explains the next thing to try, while optional symbol and footprint guides stay out of the way.
+
+Inspected the redesigned desktop Chrome view and finished the first puzzle via on-screen arrows and Wait. Checked the door opening and result, direct access to the second garden, the new switch hint and forecast, undo, Space after Hint, restart, Moonrise completion, saved progress after reload, and cancelling Restart all. The underlying engine, maps, save IDs and turn targets are unchanged; all 21 tests still pass. Mobile layout uses responsive CSS but was not tested on a physical phone.

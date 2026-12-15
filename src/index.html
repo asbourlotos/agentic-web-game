@@ -1,50 +1,84 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A turn-based signal puzzle. Change how far behind you your echo follows.">
-<meta name="theme-color" content="#0b1517"><title>AFTERSHIFT • Deep Signal</title><link rel="stylesheet" href="./style.css"></head>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A garden puzzle for you and the echo that follows your footsteps.">
+<meta name="theme-color" content="#f6f0e3">
+<title>Aftershift · Lantern Garden</title>
+<link rel="stylesheet" href="./style.css">
+</head>
 <body id="top">
-<header class="mast"><a class="brand" href="#top" aria-label="Aftershift home"><span class="brand-icon" aria-hidden="true"><i></i></span> AFTERSHIFT</a><span class="masttag">DEEP SIGNAL / V2.0</span><button id="sound" type="button" aria-pressed="false">Sound off</button></header>
-<main>
-<section class="intro">
-<div class="eyebrow"><span></span> THE OBSERVATORY IS NOT ALONE</div>
-<h1>AFTERSHIFT<span>Deep Signal</span></h1>
-<p>You brought the observatory online. Something farther out is answering. Follow the signal into six new relays where you can change how far back your echo reaches.</p>
-<svg class="signal-art" viewBox="0 0 440 260" aria-hidden="true" focusable="false">
-<defs><linearGradient id="beam"><stop stop-color="#b6ffe5"/><stop offset="1" stop-color="#a79dfd" stop-opacity="0"/></linearGradient><radialGradient id="planet"><stop stop-color="#172230"/><stop offset="1" stop-color="#0c1520"/></radialGradient></defs>
-<circle cx="288" cy="127" r="91" fill="url(#planet)" stroke="#565674"/>
-<g fill="none" stroke="#9d93f1" stroke-opacity=".44"><ellipse cx="288" cy="127" rx="50" ry="91" transform="rotate(-27 288 127)"/><ellipse cx="288" cy="127" rx="88" ry="38" transform="rotate(-27 288 127)"/><circle cx="288" cy="127" r="113" stroke-dasharray="2 8"/><path d="M123 160h310M288 14v226" stroke-opacity=".27"/></g>
-<path d="m24 133 94 0 9-18 10 37 11-58 10 65 10-26h239" fill="none" stroke="url(#beam)" stroke-width="2"/>
-<g fill="#bcadff"><circle cx="356" cy="55" r="4"/><circle cx="393" cy="173" r="2"/><circle cx="202" cy="61" r="2"/></g><path d="m356 46 9 9-9 9-9-9Z" fill="none" stroke="#d1c6ff"/>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="i-lantern" viewBox="0 0 32 32"><path d="M12 8V6a4 4 0 0 1 8 0v2" fill="none" stroke="#543b27" stroke-width="2.2"/><rect x="7" y="8" width="18" height="20" rx="5" fill="#734f31"/><rect x="10" y="11" width="12" height="13" rx="3" fill="#ffe48e"/><path d="M16 14c0 3-3 3-3 6a3 3 0 0 0 6 0c0-1-1-3-3-6Z" fill="#e8863d"/><path d="M7 27h18" stroke="#543b27" stroke-linecap="round" stroke-width="3"/></symbol>
+ <symbol id="i-echo" viewBox="0 0 32 32"><path d="M6 25v-9a10 10 0 0 1 20 0v9l-5-3-5 4-5-4Z" fill="#f2e9ff" stroke="#69558d" stroke-width="2.5" stroke-linejoin="round"/><circle cx="13" cy="15" r="1.4" fill="#53406f"/><circle cx="19" cy="15" r="1.4" fill="#53406f"/></symbol>
+ <symbol id="i-circle" viewBox="0 0 32 32"><circle cx="16" cy="16" r="8" stroke="currentColor" stroke-width="3.4"/></symbol>
+ <symbol id="i-diamond" viewBox="0 0 32 32"><path d="m16 6 10 10-10 10L6 16Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></symbol>
+ <symbol id="i-moon" viewBox="0 0 32 32"><path d="M22 7A10 10 0 1 0 25 22 9 9 0 0 1 22 7Z" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/></symbol>
+ <symbol id="i-sun" viewBox="0 0 32 32"><circle cx="16" cy="16" r="6" fill="#f6c563" stroke="currentColor" stroke-width="2"/><path d="M16 4v3m0 18v3M4 16h3m18 0h3M7.5 7.5l2 2m13 13 2 2m0-17-2 2m-13 13-2 2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+ <symbol id="i-door" viewBox="0 0 32 32"><path d="M7 28V13a9 9 0 0 1 18 0v15Z" fill="#aa7048" stroke="#623d2b" stroke-width="2"/><path d="M12 14v11m6-12v12" stroke="#d49b70" stroke-width="1.5"/><circle cx="20.5" cy="19" r="1.6" fill="#fff0a4"/></symbol>
+ <symbol id="i-open" viewBox="0 0 32 32"><path d="M5 28V13a9 9 0 0 1 18 0v15Z" fill="#e2efbf" stroke="#456648" stroke-width="2"/><path d="m13 8 11-4v24l-11 2Z" fill="#70925e" stroke="#456648" stroke-width="1.6"/><circle cx="16" cy="19" r="1.2" fill="#f7efb0"/></symbol>
+ <symbol id="i-exit" viewBox="0 0 32 32"><path d="M7 28V14a9 9 0 0 1 18 0v14m-19 0h20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M12 18h8m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-bridge" viewBox="0 0 32 32"><path d="M6 6h20v20H6Z" fill="#cc9970" stroke="#784b34" stroke-width="2"/><path d="M6 11h20M6 16h20M6 21h20" stroke="#87573b" stroke-width="1.8"/><path d="M8 5v22M24 5v22" stroke="#603e2e" stroke-width="2.6" stroke-linecap="round"/></symbol>
+ <symbol id="i-foot" viewBox="0 0 32 32"><path d="M9 15c-2 3-2 6 0 7 2 2 5 0 6-4 1-3 0-5-2-6-1 0-3 1-4 3Zm9-5c-1 4 0 6 2 7 3 0 5-2 5-6 0-3-1-5-3-5-2-1-3 1-4 4Z" fill="currentColor"/></symbol>
 </svg>
-</section>
-<nav class="chapters" aria-label="Campaign chapters">
-<button type="button" id="chapter-original"><small>01 / RELAYS 01–08</small> Echo Relay</button>
-<button type="button" id="chapter-deep"><small>02 / RELAYS 09–14</small> Deep Signal <span>NEW</span></button>
-</nav>
-<div class="console">
-<section class="play" aria-labelledby="level-title">
-<div class="playhead"><div><div class="eyebrow" id="sector"></div><h2 id="level-title"></h2></div><nav aria-label="Relay navigation"><button id="prev" aria-label="Previous relay">←</button><button id="next" aria-label="Next relay">→</button></nav></div>
-<p class="brief" id="brief"></p>
-<div class="field"><div class="field-label">LOCAL TELEMETRY</div><div id="board" role="img" tabindex="0" aria-label="Relay grid"></div><div class="field-label bottom" id="board-status">READY</div></div>
-<div id="timeline-panel" class="timeline-panel" hidden><div class="timeline-head"><span class="eyebrow" id="delay">ECHO DELAY</span><span>Past positions, oldest to now</span></div><ol id="timeline" class="timeline" aria-label="Recent positions"></ol><p id="forecast"></p></div>
-<div class="toolbar"><button id="tune" class="tune" type="button" hidden>Tune to 5</button><button id="undo">↶ Undo</button><button id="restart">⟳ Restart relay</button><button id="hint">◇ Hint</button></div>
-<div class="status" id="status" role="status" aria-live="polite"></div>
-</section>
-<aside class="side" aria-label="Flight instruments">
-<div class="card control"><div class="eyebrow">01 / MANUAL CONTROL</div>
-<div id="pad" class="pad" aria-label="Movement controls">
-<button class="up" data-move="up" aria-label="Move up">↑</button><button class="left" data-move="left" aria-label="Move left">←</button><button class="wait" data-move="wait" aria-label="Wait one turn">•</button><button class="right" data-move="right" aria-label="Move right">→</button><button class="down" data-move="down" aria-label="Move down">↓</button>
-</div><p>Arrows or WASD to move. Space to wait.<br><kbd>Z</kbd> undo · <kbd>R</kbd> restart<span id="tune-key" hidden> · <kbd>T</kbd> tune</span></p></div>
-<div class="card readout"><div class="eyebrow">02 / FLIGHT DATA</div>
-<div class="metrics"><div><span>TURNS</span><strong id="turns">00</strong></div><div><span>TARGET</span><strong id="par">00</strong></div><div><span>BEST</span><strong id="best">—</strong></div></div>
-<div class="progress" id="progress" aria-label="Select a relay in this chapter"></div>
-<div class="toolbar"><button id="restart-all" type="button">Restart all</button></div></div>
-<div class="card tips"><div class="eyebrow">03 / RELAY NOTES</div><div class="legend"><span><b class="legend-pilot">◆</b> You</span><span><b class="legend-echo">◈</b> Echo</span><span><b>◎</b> Pad pair</span><span><b>⬡</b> Exit</span></div></div>
-</aside>
-</div>
-<footer>AFTERSHIFT <span>·</span> Deep Signal · Version 2.0</footer>
+<header class="mast">
+ <a class="brand" href="#top"><svg aria-hidden="true"><use href="#i-lantern"/></svg> Aftershift</a>
+ <button id="sound" type="button" aria-pressed="false">Sound off</button>
+</header>
+<main>
+ <section class="hero">
+  <div class="hero-copy"><p class="kicker">A puzzle about following your own footsteps</p><h1>Lantern Garden</h1><p>You carry the lantern. Your little echo follows the path you took a few turns ago. Work together to open the way.</p></div>
+  <svg class="garden-art" viewBox="0 0 424 190" aria-hidden="true">
+   <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#273550"/><stop offset="1" stop-color="#6c607e"/></linearGradient><clipPath id="frame"><rect x="1" y="1" width="422" height="188" rx="26"/></clipPath></defs>
+   <g clip-path="url(#frame)"><rect width="424" height="190" fill="url(#sky)"/><circle cx="333" cy="48" r="27" fill="#fae6af"/><circle cx="344" cy="40" r="24" fill="#303a55"/>
+    <path d="M0 136Q59 69 132 125Q198 159 251 126Q344 85 424 121V190H0" fill="#627267"/><path d="M0 151q68-35 120-10t125-8q93-28 179 8v49H0" fill="#374f48"/><path d="M-20 197q135-55 203-32q63 21 115-11q42-25 111-15" fill="none" stroke="#d5a882" stroke-width="23" stroke-linecap="round"/>
+    <path d="M313 140v-38a28 28 0 0 1 56 0v38Z" fill="#3b3252" stroke="#c3a8bc" stroke-width="6"/><path d="M325 139v-35a16 16 0 0 1 32 0v35Z" fill="#f6ca87"/><path d="M342 88v48m-14-28h29" stroke="#a56960" stroke-width="2"/>
+    <g fill="#fee2a0"><circle cx="52" cy="74" r="2.5"/><circle cx="113" cy="106" r="2"/><circle cx="153" cy="62" r="3"/><circle cx="233" cy="95" r="2.5"/><circle cx="276" cy="65" r="2"/><circle cx="387" cy="103" r="2.5"/><path d="m190 39 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/></g>
+    <use href="#i-lantern" x="194" y="115" width="46" height="46"/><use href="#i-echo" x="126" y="126" width="39" height="39"/>
+   </g>
+  </svg>
+ </section>
+ <nav class="chapters" aria-label="Choose a garden">
+  <button type="button" id="chapter-original"><svg aria-hidden="true"><use href="#i-lantern"/></svg><span><strong>Garden Trail</strong><small>8 puzzles · Start here</small></span></button>
+  <button type="button" id="chapter-deep"><svg aria-hidden="true"><use href="#i-moon"/></svg><span><strong>Moonlit Garden</strong><small>6 puzzles · Change the echo’s pace</small></span></button>
+ </nav>
+ <div class="layout">
+  <section class="play card" aria-labelledby="level-title">
+   <div class="playhead"><div><p class="kicker" id="sector"></p><h2 id="level-title"></h2></div><nav aria-label="Puzzle navigation"><button id="prev" aria-label="Previous puzzle">←</button><button id="next" aria-label="Next puzzle">→</button></nav></div>
+   <p class="brief" id="brief"></p>
+   <div class="field"><div class="board-key"><span><svg aria-hidden="true"><use href="#i-lantern"/></svg> You</span><span><svg aria-hidden="true"><use href="#i-echo"/></svg> Your echo</span><span id="board-status"></span></div><div id="board" role="img" tabindex="0" aria-label="Puzzle board"></div></div>
+   <div class="status" id="status" role="status" aria-live="polite"></div>
+   <div class="controls">
+    <div id="pad" class="pad" aria-label="Movement controls"><button class="up" data-move="up" aria-label="Move up">↑</button><button class="left" data-move="left" aria-label="Move left">←</button><button class="wait" data-move="wait">Wait</button><button class="right" data-move="right" aria-label="Move right">→</button><button class="down" data-move="down" aria-label="Move down">↓</button></div>
+    <div class="actions"><button id="tune" class="tune" type="button" hidden></button><button id="hint">Get a hint</button><button id="undo">Undo</button><button id="restart">Restart puzzle</button><p class="shortcuts">Arrow keys or WASD to move. Space to wait.<br>Z to undo · R to restart<span id="tune-key" hidden> · T to change pace</span></p></div>
+   </div>
+   <details id="timeline-panel" class="trace-panel" hidden><summary>See your last five steps</summary><ol id="timeline" class="timeline" aria-label="Recent positions"></ol><p id="forecast"></p></details>
+  </section>
+  <aside class="side">
+   <section class="card guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">How to play</h2>
+    <ol><li><strong>Leave a trail.</strong> Move or wait. Your echo follows the squares you stood on, starting three turns behind.</li><li><strong>Meet on matching plates.</strong> Step on the filled shape while your echo stands on the matching hollow shape. The door stays open.</li><li><strong>Find the exit.</strong> Open all the doors, then walk through the arch with an arrow.</li></ol>
+    <p class="moon-note" id="moon-note" hidden><strong>In the moonlight:</strong> Change pace to look five turns back, or switch back to three. It takes one turn and you stay put. Circle plates need 3; moon plates need 5.</p>
+    <details><summary>What do the symbols mean?</summary><dl>
+     <div><dt><svg aria-hidden="true" class="plate filled"><use href="#i-circle"/></svg><svg aria-hidden="true" class="plate"><use href="#i-circle"/></svg></dt><dd>Filled plate for you. Hollow plate for your echo.</dd></div>
+     <div><dt><svg aria-hidden="true"><use href="#i-door"/></svg><svg aria-hidden="true"><use href="#i-open"/></svg></dt><dd>Closed door and open door.</dd></div>
+     <div><dt><svg aria-hidden="true"><use href="#i-sun"/></svg><svg aria-hidden="true"><use href="#i-bridge"/></svg></dt><dd>Step onto the bridge just as your echo reaches the sun tile.</dd></div>
+     <div><dt><svg aria-hidden="true"><use href="#i-exit"/></svg></dt><dd>The exit. It opens once every pair has lit up.</dd></div>
+    </dl></details>
+   </section>
+   <section class="card readout" aria-labelledby="trail-title">
+    <h2 id="trail-title">Your progress</h2>
+    <div class="metrics"><div><span>Turns</span><strong id="turns">0</strong></div><div><span>Goal</span><strong id="par">–</strong></div><div><span>Best</span><strong id="best">–</strong></div></div>
+    <div class="progress" id="progress" aria-label="Choose a puzzle"></div>
+    <button id="restart-all" type="button">Restart all</button>
+   </section>
+  </aside>
+ </div>
+ <footer>Aftershift <span>·</span> Lantern Garden</footer>
 </main>
-<dialog id="result" aria-labelledby="result-title"><div class="eyebrow" id="result-label"></div><h2 id="result-title"></h2><p id="result-copy"></p><div class="toolbar"><button id="continue" class="primary">Next relay →</button><button id="dismiss">View board</button></div></dialog>
-<dialog id="reset" aria-labelledby="reset-title" aria-describedby="reset-copy"><h2 id="reset-title">Restart all relays?</h2><p id="reset-copy">This clears your progress and best turn counts on all fourteen relays and sends you back to Relay 01.</p><div class="toolbar"><button id="reset-cancel" type="button" autofocus>Cancel</button><button id="reset-confirm" type="button">Restart all</button></div></dialog>
+<dialog id="result" aria-labelledby="result-title"><p class="kicker" id="result-label"></p><h2 id="result-title"></h2><p id="result-copy"></p><div class="dialog-actions"><button id="continue" class="primary">Next puzzle →</button><button id="dismiss">See the board</button></div></dialog>
+<dialog id="reset" aria-labelledby="reset-title" aria-describedby="reset-copy"><h2 id="reset-title">Start over?</h2><p id="reset-copy">This clears your progress and best scores in both gardens and takes you back to puzzle 1.</p><div class="dialog-actions"><button id="reset-cancel" type="button" autofocus>Cancel</button><button id="reset-confirm" type="button">Restart all</button></div></dialog>
 <script type="module" src="./app.js"></script>
-</body></html>
+</body>
+</html>

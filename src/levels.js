@@ -1,15 +1,15 @@
 import {parse} from './engine.js';
 const maps=[
- ['First Return','Step onto the hollow pad first. The echo will be there three turns later.',[
+ ['First Footsteps','Step onto the hollow circle, then walk to the filled circle and wait there for your echo.',[
  '#########',
  '#Sp.q.GX#',
  '#########']],
- ['Side Pocket','The echo retraces even your detours. Tap Wait to hold your own position.',[
+ ['The Little Detour','Leave a footprint on the hollow circle in the side path. Then meet your echo from the filled circle.',[
  '#########',
  '#S....GX#',
  '##p.q####',
  '#########']],
- ['Close Quarters','A well-timed loop can put the two of you where you need to be.',[
+ ['Around the Hedge','Find a route from the hollow circle to the filled one before your echo catches up.',[
  '#########',
  '#S..#..X#',
  '#.#.##.G#',
@@ -17,7 +17,7 @@ const maps=[
  '#..###..#',
  '#.......#',
  '#########']],
- ['Borrowed Bridge','A striped bridge only lets you enter on a turn when your echo reaches the gold plate.',[
+ ['The Sun Bridge','First walk over the sun tile. Step onto the bridge exactly when your echo reaches that sun.',[
  '#########',
  '#S.o....#',
  '#####~###',
@@ -25,7 +25,7 @@ const maps=[
  '#####qG##',
  '######X##',
  '#########']],
- ['Two Frequencies','Hollow and solid pads are paired by their symbol. Each circuit stays open once synced.',[
+ ['A Pair of Doors','Match circles with circles and diamonds with diamonds. Once a door opens, it stays open.',[
  '#########',
  '#S.p.qG.#',
  '#.###.#a#',
@@ -33,7 +33,7 @@ const maps=[
  '#####.Hb#',
  '#X......#',
  '#########']],
- ['Long Shadow','The bridge needs power each time you enter it. Plan your route before you step.',[
+ ['Across the Brook','Look for where you can reach the bridge just as your echo reaches the sun tile.',[
  '#########',
  '#S..o...#',
  '#####.###',
@@ -41,7 +41,7 @@ const maps=[
  '#######p#',
  '#XG..q..#',
  '#########']],
- ['Switchyard','Find an order that gets both circuits online without unnecessary detours.',[
+ ['The Crossroads','Try opening one door at a time. Pick a pair of plates to start with.',[
  '#########',
  '#S..p...#',
  '#.##..a.#',
@@ -49,7 +49,7 @@ const maps=[
  '#.###.#b#',
  '#..XH...#',
  '#########']],
- ['Last Light','One final relay. The old observatory is waiting for your signal.',[
+ ['The Last Lantern','Cross the bridge, then match both pairs of plates to light the garden exit.',[
  '#########',
  '#S.o....#',
  '#####~###',
@@ -61,19 +61,19 @@ const maps=[
 ];
 export const DEEP_START=maps.length;
 const deep=[
- ['Long Baseline','The wave circuit only syncs at 5 turns. Walk over the hollow wave pad, then tune on the way to the solid one.',[
+ ['Moonrise','Walk onto the hollow moon first. Switch to 5 turns, then walk to the filled moon to meet your echo.',[
  '############',
  '#Su....v.JX#',
  '############']],
- ['Slipstream','The bridge uses the echo’s current delay. Can you cross from this gold plate without taking a detour?',[
+ ['A Longer Bridge','This bridge is farther from its sun tile. Try giving your echo more time to catch up.',[
  '###########',
  '#So....~.X#',
  '###########']],
- ['Crossfade','Wave pads sync at 5 turns. Circle pads sync at 3. Tune again on the far side of the wave gate.',[
+ ['Moon and Circle','Use 5 turns for the moon plates. Switch back to 3 for the circles beyond the door.',[
  '#################',
  '#Su....vJp..q.GX#',
  '#################']],
- ['Dead Air','A bridge can be entered from either side, but only when the echo arrives on gold. The wave pads are beyond it.',[
+ ['The Quiet Bend','Get over the bridge before looking for the two moon plates.',[
  '##########',
  '#S.o.....#',
  '######~###',
@@ -81,7 +81,7 @@ const deep=[
  '###.######',
  '##...v.JX#',
  '##########']],
- ['Switchback','Both circuits are reachable from the center. Their gates open different routes through the lower deck.',[
+ ['The Winding Path','Use 3 turns for the circle and 5 for the moon. Which pair can you get to first?',[
  '###########',
  '#S.u.#....#',
  '#.##.q.#..#',
@@ -89,7 +89,7 @@ const deep=[
  '###.#v##..#',
  '#...#J...X#',
  '###########']],
- ['The Far Signal','Bring both circuits online and cross the bridge to the last transmitter. Use the timeline to plan your next echo.',[
+ ['Home by Moonlight','Open both doors and cross the bridge. The blue and purple footsteps can help you decide when to switch.',[
  '###########',
  '#S...u....#',
  '#####.###.#',

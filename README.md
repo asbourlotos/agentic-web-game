@@ -1,15 +1,15 @@
 # agentic-web-game
 
-## AFTERSHIFT 2.0: Deep Signal
+## Aftershift 2.1: Lantern Garden
 
-Wake an abandoned observatory, then trace an answer from farther out.
+Carry a lantern through a garden with an echo that follows your past footsteps. Meet on matching pressure plates to open doors, then head through the exit.
 
-- **Echo Relay (01–08):** Your echo follows three turns behind. Put it on a hollow pad while you stand on the matching solid pad. Later, gold plates power timed bridges.
-- **Deep Signal (09–14):** Tune between a three- and five-turn delay. Tuning uses one turn without moving the pilot. Wave pairs need five; circle pairs need three. The timeline and board show where the echo will go on your next move and where it would go if you tuned instead. Start either chapter from the top of the page.
+- **Garden Trail (01–08):** Your echo follows three turns behind. Put it on a hollow pad while you stand on the matching solid pad. Later, sun tiles power timed bridges.
+- **Moonlit Garden (09–14):** Tune between a three- and five-turn delay. Tuning uses one turn without moving the pilot. Moon pairs need five; circle pairs need three. The timeline and board show where the echo will go on your next move and where it would go if you tuned instead. Start either chapter from the top of the page.
 
 All 14 relays are handcrafted. Undo freely, get a one-action hint, or aim for the listed turn target. Cleared levels, personal records, last selected relay, and sound save locally. An unfinished attempt restarts on reload. The save format is unchanged from 1.x: to carry over records, open the game from the same browser and origin or replace the standalone file in place where file storage is supported.
 
-**Restart relay** resets the current attempt. **Restart all** asks for confirmation, clears records across both chapters, and returns to Relay 01. It keeps the sound setting.
+**Restart puzzle** resets the current attempt. **Restart all** asks for confirmation, clears records across both gardens, and returns to puzzle 1. It keeps the sound setting.
 
 ### Run locally
 
@@ -24,8 +24,8 @@ npm run dev
 Open http://localhost:4173. To create the stand-alone file, run `npm run build:offline` and open `dist/Aftershift.html` in a browser. Keep it on the same local path if you rely on file-based browser storage (where supported).
 
 - Arrow keys or WASD: move. Space or period: wait. On-screen arrows and the center dot also work.
-- Z or Undo: revert one valid turn. R or Restart: reset this relay.
-- T or Tune: switch echo delay without moving. Available only in Deep Signal.
+- Z or Undo: revert one valid turn. R or Restart puzzle: reset this puzzle.
+- T or Switch: change how far back the echo follows without moving. Available only in Moonlit Garden.
 - Hint: reveal one productive next move, or suggest undoing.
 - Sound defaults off. Original tones are synthesized in-browser; artwork is CSS and typography. No external assets.
 
