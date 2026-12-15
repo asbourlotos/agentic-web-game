@@ -33,3 +33,7 @@ Redrew the illustration, lantern, echo, doors, bridge, footprints, and wall tile
 ## 2.2.1: Matching blocks
 
 The player and echo now use one cube silhouette, with a solid jade player and pale outlined echo. Both are visible when they share a square. Updated the board key, banner, and opening explanation to use that same visual vocabulary. Checked the two pieces on one square and on separate squares in desktop Chrome, then completed the first puzzle. All 21 tests passed; no puzzle or save changes.
+
+## 2.2.2: One lantern, two states
+
+The player is the lit lantern; the echo is the same lantern with cool glass and no flame. The board key and opening copy distinguish them without relying on hue alone. Checked both states sharing a tile and separating in Chrome, then opened the first door and finished the puzzle. All 21 tests passed.

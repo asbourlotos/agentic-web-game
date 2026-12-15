@@ -143,5 +143,5 @@ footer span{padding:0 3px}
 .cell.plate-lit{box-shadow:inset 0 0 0 2px #9db2a3;background:#e7eee3}
 @media(max-width:510px){.cell.wall::after{opacity:.42}.door-badge{border-width:0}}
 
-.player-piece{--block-fill:#71a28f;--block-edge:#27554a;--block-top:#b9d9c7;--block-side:#487c6b}
-.echo-piece{--block-fill:#efeaf5;--block-edge:#695382;--block-top:#fbf8ff;--block-side:#ded4ec;--block-dash:2.75 1.6}
+/* Both pieces use the same lantern. Only the glass and the flame change. */
+.echo-piece{--lantern-body:#a4afba;--lantern-edge:#4a596b;--lantern-window:#cad4dd;--lantern-rim:#d3dde4;--flame-opacity:0;--wick-opacity:1}
