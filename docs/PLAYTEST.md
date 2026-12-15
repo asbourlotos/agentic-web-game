@@ -13,3 +13,9 @@ A keyboard-focused Hint button could keep focus after being activated, so the ne
 ## 1.0.2: Restart all
 
 In the standalone bundle served in Chrome, opened a save with all eight relays cleared. On Relay 08, made a move and checked that cancelling Restart all preserved the attempt. Restart relay reset its turns without clearing any records. Confirming Restart all went to Relay 01 with zero turns, no records, and relays 02–08 locked. Reload preserved the reset and the sound preference. Clicking Hint and pressing Space still spent one wait turn.
+
+## 2.0: Deep Signal
+
+The six new relays form a second chapter, available immediately. The first version of the tuner only showed the current delay; predicting a switch from the board alone was difficult, so the controls now show both destinations and a six-slot history. Wave circuits require five turns, circles in the new chapter require three, and bridges use the active delay. The last two layouts were revised after solver runs found unreachable pad combinations.
+
+Played all six new relays and the original opener through the packaged single HTML file in desktop Chrome (served over the preview origin). Verified tuning via button and keyboard, hint, undo, the chapter selector, next-relay unlock, finale, one mid-chapter reload with a record, and both restart options. The earlier browser's sound preference carried over; moving a standalone HTML file between paths/browsers was not tested. No physical phone or alternate browser was used. Twenty-one automated checks include shortest legal completions for every relay.

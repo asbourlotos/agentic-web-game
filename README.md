@@ -1,12 +1,15 @@
 # agentic-web-game
 
-## AFTERSHIFT: Echo Relay
+## AFTERSHIFT 2.0: Deep Signal
 
-Wake a silent observatory. Your echo occupies the square you were on three turns ago. Get the echo onto the hollow pad while you stand on its matching solid pad. The gate stays open once the pair syncs. Later, gold plates briefly power striped bridges and a second circuit changes the order of operations.
+Wake an abandoned observatory, then trace an answer from farther out.
 
-Eight handcrafted levels. Undo freely, use a hint if needed, or try for the shortest possible run. Cleared levels and personal records save locally. An unfinished attempt restarts on reload.
+- **Echo Relay (01–08):** Your echo follows three turns behind. Put it on a hollow pad while you stand on the matching solid pad. Later, gold plates power timed bridges.
+- **Deep Signal (09–14):** Tune between a three- and five-turn delay. Tuning uses one turn without moving the pilot. Wave pairs need five; circle pairs need three. The timeline and board show where the echo will go on your next move and where it would go if you tuned instead. Start either chapter from the top of the page.
 
-**Restart relay** resets the current attempt. **Restart all** below the relay selector asks for confirmation, then clears all progress and personal records and returns to Relay 01. It keeps the sound setting.
+All 14 relays are handcrafted. Undo freely, get a one-action hint, or aim for the listed turn target. Cleared levels, personal records, last selected relay, and sound save locally. An unfinished attempt restarts on reload. The save format is unchanged from 1.x: to carry over records, open the game from the same browser and origin or replace the standalone file in place where file storage is supported.
+
+**Restart relay** resets the current attempt. **Restart all** asks for confirmation, clears records across both chapters, and returns to Relay 01. It keeps the sound setting.
 
 ### Run locally
 
@@ -22,6 +25,7 @@ Open http://localhost:4173. To create the stand-alone file, run `npm run build:o
 
 - Arrow keys or WASD: move. Space or period: wait. On-screen arrows and the center dot also work.
 - Z or Undo: revert one valid turn. R or Restart: reset this relay.
+- T or Tune: switch echo delay without moving. Available only in Deep Signal.
 - Hint: reveal one productive next move, or suggest undoing.
 - Sound defaults off. Original tones are synthesized in-browser; artwork is CSS and typography. No external assets.
 

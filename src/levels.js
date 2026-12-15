@@ -59,4 +59,46 @@ const maps=[
  '#.......#',
  '#########']]
 ];
-export const LEVELS=maps.map(([name,hint,rows])=>({name,hint,...parse(rows)}));
+export const DEEP_START=maps.length;
+const deep=[
+ ['Long Baseline','The wave circuit only syncs at 5 turns. Walk over the hollow wave pad, then tune on the way to the solid one.',[
+ '############',
+ '#Su....v.JX#',
+ '############']],
+ ['Slipstream','The bridge uses the echo’s current delay. Can you cross from this gold plate without taking a detour?',[
+ '###########',
+ '#So....~.X#',
+ '###########']],
+ ['Crossfade','Wave pads sync at 5 turns. Circle pads sync at 3. Tune again on the far side of the wave gate.',[
+ '#################',
+ '#Su....vJp..q.GX#',
+ '#################']],
+ ['Dead Air','A bridge can be entered from either side, but only when the echo arrives on gold. The wave pads are beyond it.',[
+ '##########',
+ '#S.o.....#',
+ '######~###',
+ '###u...###',
+ '###.######',
+ '##...v.JX#',
+ '##########']],
+ ['Switchback','Both circuits are reachable from the center. Their gates open different routes through the lower deck.',[
+ '###########',
+ '#S.u.#....#',
+ '#.##.q.#..#',
+ '#..p...#G##',
+ '###.#v##..#',
+ '#...#J...X#',
+ '###########']],
+ ['The Far Signal','Bring both circuits online and cross the bridge to the last transmitter. Use the timeline to plan your next echo.',[
+ '###########',
+ '#S...u....#',
+ '#####.###.#',
+ '#..o..#...#',
+ '#.#v###p###',
+ '#.#J.q....#',
+ '#.#G#######',
+ '#...~...X.#',
+ '###########']]
+];
+const targets=[7,9,10,11,18,16,16,18,10,9,16,19,21,34];
+export const LEVELS=[...maps,...deep].map(([name,hint,rows],i)=>({name,hint,target:targets[i],...parse(rows,i>=DEEP_START)}));
