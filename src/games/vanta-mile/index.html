@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#110d23">
+<meta name="description" content="A sunset arcade racer. Skim traffic for time, build turbo, and cross the skyline before the clock hits zero.">
+<title>Vanta Mile · Game Shelf</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="mast">
+ <a class="shelf-link" href="../../index.html">‹ All games</a>
+ <span class="mast-label"><i></i> GAME SHELF / 02</span>
+ <div class="settings"><button id="quality" type="button" aria-pressed="true" title="Toggle cinematic bloom and render scale">FX High</button><button id="sound" type="button" aria-pressed="true">Sound on</button><button id="pause" type="button" disabled>Pause</button></div>
+</header>
+<main>
+ <section id="stage" class="stage" tabindex="0" aria-label="Vanta Mile 3D driving game">
+  <canvas id="view" aria-label="Chase-camera view of a coupe on a sunset highway">Vanta Mile needs a browser with WebGL support.</canvas>
+  <div class="glass" aria-hidden="true"></div>
+  <div class="hud" id="hud" hidden>
+   <div class="hud-top">
+    <div class="cluster clock-cluster"><span class="hud-kicker">TIME LEFT</span><strong id="clock">22.0</strong><span class="clock-unit">SEC</span></div>
+    <div class="cluster route-cluster"><span class="hud-kicker" id="district">Neon Ward</span><div id="gates" class="ticks" aria-label="0 of 3 checkpoints"><i></i><i></i><i></i></div><span id="distance">990 m to gate</span></div>
+    <div class="cluster score-cluster"><span class="hud-kicker">SCORE</span><strong id="score">0</strong><span id="chain"></span></div>
+   </div>
+   <div class="flash" id="callout" hidden><strong></strong><span></span></div>
+   <div class="dash">
+    <div class="cluster speed-cluster"><strong id="speed">0</strong><span>KM/H</span></div>
+    <div class="cluster turbo-cluster"><div><span class="hud-kicker">TURBO</span><kbd>SPACE</kbd></div><meter id="turbo" min="0" max="1" value=".46" aria-label="Turbo charge">46%</meter></div>
+   </div>
+  </div>
+  <div id="splash" class="overlay intro">
+   <div class="menu">
+    <p class="kicker"><i></i> SUNSET ARCADE / VISUAL MIX 02</p>
+    <h1>VANTA<br><em>MILE</em></h1>
+    <p class="lede">Three checkpoints. One fading sunset.</p>
+    <p class="pitch">Skim past traffic to earn time and turbo. The city’s last exit won’t wait.</p>
+    <button type="button" class="primary" id="start">Start run <span aria-hidden="true">→</span></button>
+    <p class="record" id="record">Set your first high score.</p>
+   </div>
+  </div>
+  <div id="paused" class="overlay shade" hidden>
+   <div class="panel"><p class="kicker">PIT STOP</p><h2>Paused</h2><p>The timer is stopped.</p><div class="panel-actions"><button class="primary" id="resume">Resume</button><button id="pause-retry">Restart run</button></div></div>
+  </div>
+  <div id="result" class="overlay shade" hidden>
+   <div class="panel result"><p class="kicker" id="result-kicker"></p><h2 id="result-title"></h2><p id="result-text"></p><dl class="result-stats"><div><dt>Score</dt><dd id="result-score"></dd></div><div><dt>Near misses</dt><dd id="result-near"></dd></div><div><dt>Rank</dt><dd id="result-rank"></dd></div></dl><div class="panel-actions"><button id="retry" class="primary">Run it back <span aria-hidden="true">↻</span></button><button id="menu">Title screen</button></div></div>
+  </div>
+  <p id="unsupported" class="unsupported" role="status" hidden>WebGL couldn’t start. Try opening Vanta Mile in a browser with hardware acceleration enabled.</p>
+ </section>
+ <div id="touch" class="touch" aria-label="On-screen driving controls">
+  <div><button type="button" data-drive="left" aria-label="Steer left">←</button><button type="button" data-drive="right" aria-label="Steer right">→</button></div>
+  <div><button type="button" data-drive="brake">Brake</button><button type="button" data-drive="boost">Turbo</button></div>
+ </div>
+ <footer class="guide" aria-label="Driving instructions">
+  <div><kbd>←</kbd> <kbd>→</kbd><span>Steer</span></div><div><kbd>↓</kbd><span>Brake</span></div><div><kbd>Space</kbd><span>Turbo</span></div><div><kbd>P</kbd><span>Pause</span></div>
+  <p>Auto-accelerate. Pass just beside a car for more time. Hitting one costs time.</p>
+ </footer>
+ <p class="sr" id="announcement" role="status" aria-live="polite"></p>
+</main>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
