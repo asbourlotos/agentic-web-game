@@ -45,3 +45,7 @@ Replaced the six Moonlit layouts with nine-column rooms (7–9 rows). The first 
 ## Game Shelf
 
 Checked the homepage cover and navigated into Lantern Garden and back through All games in desktop Chrome. Made a turn from the new game location. Repeated navigation on the portable build served locally and verified that the bundled game loaded and linked back to its own shelf. The game rules and 25 tests are unchanged.
+
+## Vanta Mile
+
+Tested by launching from Game Shelf in desktop Chrome, checking the live WebGL scene, taking the first near-miss bonus, holding turbo, and confirming that pausing stops the timer. Finished the full course using normal keyboard controls (S rank, 16 near misses in that run), then checked instant retry and the saved score after reload. The tested version gained a final display fix so time bonuses report the actual seconds awarded under the clock cap. At 390 CSS pixels in Chrome, the packaged game fit without horizontal scrolling, started, showed the enabled steering/turbo buttons, and paused from its on-screen button. Sound controls and preference persistence were checked, but the mix was not auditioned on physical speakers. A physical phone and alternate browsers were not tested. All 30 automated tests pass.

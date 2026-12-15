@@ -23,9 +23,9 @@ npm run build
 npm run dev
 ```
 
-Open http://localhost:4173 for the shelf, then select **Play Lantern Garden**. The game’s **All games** link returns to the shelf.
+Open http://localhost:4173 for the shelf, then choose a game. Each game’s **All games** link returns to the shelf.
 
-For an offline copy, run `npm run build:offline`. Open `dist/portable/index.html` to use the shelf with no local server, or `dist/Aftershift.html` for Lantern Garden on its own. Keep the same local game path if you rely on file-based browser storage (where supported).
+For an offline copy, run `npm run build:offline`. Open `dist/portable/index.html` to use the shelf with no local server, or `dist/Aftershift.html` / `dist/VantaMile.html` for a standalone game. Keep the same local game path if you rely on file-based browser storage (where supported).
 
 - Arrow keys or WASD: move. Space or period: wait. On-screen arrows and the center dot also work.
 - Z or Undo: revert one valid turn. R or Restart puzzle: reset this puzzle.
@@ -40,3 +40,7 @@ Place each new game in `src/games/<game-slug>/` with its own `index.html`. Add a
 ### Lantern Garden source
 
 Under `src/games/lantern-garden/`, `engine.js` holds pure deterministic rules and a breadth-first solver. `levels.js` holds maps. `app.js` renders the game and manages input and local records. `test/engine.test.js` verifies the shortest path for every stage and covers rules that are easy to misunderstand. [Research & direction](docs/RESEARCH.md) · [Playtest notes](docs/PLAYTEST.md)
+
+## Vanta Mile
+
+A 3D sunset time attack. Race through three districts with a chase camera and original synth music. Pass close to traffic to gain time and turbo, reach every checkpoint, and set a local high score. Arrow keys or A/D steer, ↓ or S brakes, Space or Shift uses turbo, and P or Escape pauses. WebGL is required. [Design, influences, and technical notes](docs/VANTA-MILE.md)
