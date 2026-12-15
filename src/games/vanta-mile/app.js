@@ -7,6 +7,7 @@ const loadRecord=()=>{try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||
 let record=loadRecord(),running=newDrive(),phase='intro',view=null,flashUntil=0,last=0;
 let muted=record.muted===true;
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+let quality=record.quality??(reduced.matches||window.matchMedia('(pointer: coarse)').matches?'lite':'film');
 const synth=makeSound();synth.mute(muted);
 const pressed=new Set(),held=new Map();
 const mobile=Array.from(document.querySelectorAll('[data-drive]'));
@@ -16,7 +17,11 @@ const districts=['Neon Ward','Glass Harbor','Last Exit'];
 function setRecord(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(record));}catch{/* no save in blocked contexts */}}
 function soundLabel(){el('sound').textContent=muted?'Sound off':'Sound on';el('sound').setAttribute('aria-pressed',String(!muted));}
 function recordLabel(){el('record').textContent=record.score?`HIGH SCORE   ${fmt(record.score)}`:'Set your first high score.';}
-soundLabel();recordLabel();
+function qualityLabel(){
+ el('quality').textContent=quality==='lite'?'FX Lite':'FX High';
+ el('quality').setAttribute('aria-pressed',String(quality==='film'));
+}
+soundLabel();recordLabel();qualityLabel();
 function clearInput(){pressed.clear();held.clear();mobile.forEach(b=>b.classList.remove('held'));}
 function active(action){return [...pressed].some(key=>map[key]===action)||[...held.values()].includes(action);}
 function setPhase(next){
@@ -80,10 +85,14 @@ function frame(stamp){
   paintHud();synth.intensity(running.usingTurbo);
   if(running.status!=='running')end();
  }
- if(view)view.draw(running,stamp/1000,reduced.matches);
+ if(view)view.draw(running,stamp/1000,reduced.matches,quality);
  requestAnimationFrame(frame);
 }
 el('sound').onclick=()=>{muted=!muted;record.muted=muted;synth.mute(muted);soundLabel();setRecord();if(phase==='running')stage.focus({preventScroll:true});};
+el('quality').onclick=()=>{
+ quality=quality==='film'?'lite':'film';record.quality=quality;setRecord();qualityLabel();
+ if(phase==='running')stage.focus({preventScroll:true});
+};
 for(const id of ['start','retry','pause-retry'])el(id).onclick=start;
 for(const id of ['pause','resume'])el(id).onclick=pause;
 el('menu').onclick=()=>{running=newDrive();setPhase('intro');el('start').focus({preventScroll:true});};

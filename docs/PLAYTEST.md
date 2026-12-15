@@ -49,3 +49,7 @@ Checked the homepage cover and navigated into Lantern Garden and back through Al
 ## Vanta Mile
 
 Tested by launching from Game Shelf in desktop Chrome, checking the live WebGL scene, taking the first near-miss bonus, holding turbo, and confirming that pausing stops the timer. Finished the full course using normal keyboard controls (S rank, 16 near misses in that run), then checked instant retry and the saved score after reload. The tested version gained a final display fix so time bonuses report the actual seconds awarded under the clock cap. At 390 CSS pixels in Chrome, the packaged game fit without horizontal scrolling, started, showed the enabled steering/turbo buttons, and paused from its on-screen button. Sound controls and preference persistence were checked, but the mix was not auditioned on physical speakers. A physical phone and alternate browsers were not tested. All 30 automated tests pass.
+
+## Vanta Mile Visual Mix 02
+
+Compared High and Lite in desktop Chrome and checked that the graphics preference survives reload and can be toggled during a run. Finished the course in the upgraded renderer and verified that the previous high score was still displayed on launch. The road shader, quarter-size bloom, sign geometry, and transit bridges were visually inspected in motion. No gameplay rules or save keys changed. All 30 automated tests passed; no frame-rate claims for the user’s particular hardware.

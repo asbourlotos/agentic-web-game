@@ -88,3 +88,8 @@ h1 em{font-style:inherit;color:#ffb6d5}
  .ticks i{width:14px}.hud .flash{top:22%}
 }
 @media(max-height:600px) and (orientation:landscape){.stage{min-height:275px;max-height:69dvh}.mast{min-height:47px}.menu h1{font-size:58px;margin:8px 0 12px}}
+
+@media(max-width:390px){
+ .mast{gap:5px}.mast .settings{gap:4px}.mast .settings button{padding-inline:7px;font-size:12px}
+ .mast .shelf-link{font-size:13px}
+}

@@ -17,3 +17,9 @@ I checked the official public material for reference, not full playthroughs of t
 - Auto-accelerate; steer with ←/→ or A/D; brake with ↓ or S; turbo with Space or Shift; pause with P or Escape. On-screen steering, brake, and turbo use independent pointer-hold controls.
 - 3.26 km. Near misses add time and turbo, contacts take time away, and the first two checkpoint gates extend the clock. Scores and sound preference save locally if browser storage is available.
 - Running `npm run build:offline`) produces `dist/VantaMile.html`, and the same game is reachable from `dist/portable/index.html` or the local dev server’s Game Shelf.
+
+## Visual Mix 02
+
+The same route, traffic, timing, and score model, with wet-asphalt shading, cooler windowed towers, neon signs, elevated transit spans, and a more detailed coupe. The asphalt shader simulates pools of reflected street light and a streak behind the player’s taillights. These are stylized approximations, not screen-space or ray-traced reflections.
+
+**FX High** renders to a scene texture, then uses a quarter-resolution separable blur to bloom the bright parts. The composite pass also smooths bright edges. **FX Lite** skips those full-screen passes and caps drawing-buffer pixel density at 1×. The road and scenery meshes are buffered across multiple frames instead of rebuilt on every frame. Reduced Motion still suppresses turbo streaks and impact shake.
