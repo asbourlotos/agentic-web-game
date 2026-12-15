@@ -1,6 +1,6 @@
 # agentic-web-game
 
-## Aftershift 2.1: Lantern Garden
+## Aftershift 2.2: Lantern Garden
 
 Carry a lantern through a garden with an echo that follows your past footsteps. Meet on matching pressure plates to open doors, then head through the exit.
 

@@ -76,6 +76,8 @@ function render(note=''){
  const alternate=level.tunable?echoAt(state,otherLag(state.lag),1):-1;
  const openTile=t=>gateBits[t]?state.mask&gateBits[t]:t==='X'?state.mask===level.required:t==='~'?level.tiles[imminent]==='o':false;
  const features=[];
+ const showTrail=state.turn>0&&(level.tunable||level.tiles.includes('~'));
+ const platePairs={p:1,q:1,a:2,b:2,u:4,v:4};
  level.tiles.forEach((t,i)=>{
   const c=document.createElement('div');c.className='cell';
   if(t==='#')c.classList.add('wall');else if(t!=='S'&&t!=='.')c.classList.add(t==='~'?'bridge':`tile-${t}`);
@@ -83,13 +85,16 @@ function render(note=''){
   if(i===alternate)c.classList.add('alternate');
   if(openTile(t))c.classList.add('open');
   const plate=plates[t],gate=doorShapes[t];
-  if(plate)c.append(icon(plate[0],`tile-icon plate${plate[1]?' filled':''}`));
+  if(plate){
+   c.append(icon(plate[0],`tile-icon plate${plate[1]?' filled':''}`));
+   if(state.mask&platePairs[t])c.classList.add('plate-lit');
+  }
   else if(gate){
    c.append(icon(openTile(t)?'open':'door','tile-icon'));
    if(!openTile(t))c.append(icon(gate,'door-badge plate filled'));
   }else if(symbols[t])c.append(icon(symbols[t],'tile-icon'));
-  if(i===imminent)c.append(icon('foot','trail-marker'));
-  if(i===alternate)c.append(icon('foot','trail-marker tuned'));
+  if(showTrail&&i===imminent)c.append(icon('foot','trail-marker'));
+  if(showTrail&&i===alternate)c.append(icon('foot','trail-marker tuned'));
   if(i===state.pos)c.append(icon('lantern','token keeper'));
   if(i===echo)c.append(icon('echo','token ghost'));
   c.setAttribute('aria-hidden','true');board.append(c);
@@ -115,7 +120,7 @@ function render(note=''){
   n.setAttribute('aria-label',`Puzzle ${i+1}: ${LEVELS[i].name}${best[i]?', cleared':''}`);
   if(i===idx)n.setAttribute('aria-current','step');else n.removeAttribute('aria-current');
  });
- $('status').textContent=note||(!state.turn?(level.tunable?'Blue footsteps show where your echo goes next. Purple shows where it goes if you switch.':idx===0?'Try the right arrow to take your first step.':'Find the matching plates, then head for the exit.'):'');
+ $('status').textContent=note||(!state.turn?(level.tunable?'After your first move, blue footsteps show where your echo goes next. Purple shows where it goes if you switch.':idx===0?'Try the right arrow to take your first step.':'Find the matching plates, then head for the exit.'):'');
 }
 function load(i){
  if(!LEVELS[i]||!unlocked(i))return;

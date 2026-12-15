@@ -25,3 +25,7 @@ Played all six new relays and the original opener through the packaged single HT
 Reframed the same puzzles as a lantern keeper and its echo opening matching doors. Illustrated lantern and ghost pieces, distinct open/closed doors, filled and hollow plates, and a marked exit replace the console symbols. Board coaching explains the next thing to try, while optional symbol and footprint guides stay out of the way.
 
 Inspected the redesigned desktop Chrome view and finished the first puzzle via on-screen arrows and Wait. Checked the door opening and result, direct access to the second garden, the new switch hint and forecast, undo, Space after Hint, restart, Moonrise completion, saved progress after reload, and cancelling Restart all. The underlying engine, maps, save IDs and turn targets are unchanged; all 21 tests still pass. Mobile layout uses responsive CSS but was not tested on a physical phone.
+
+## 2.2: A softer garden
+
+Redrew the illustration, lantern, echo, doors, bridge, footprints, and wall tiles with a softer sage and slate palette. Kept darker puzzle symbols against lighter path tiles. Matching plates now highlight when their door opens; the footprint previews stay off the simplest puzzles. Compared the redesigned board visually in desktop Chrome, completed the first puzzle, and checked both footprint previews and the five-turn switch in Moonlit Garden. All 21 tests passed. No changes to the levels, movement rules, or save format.

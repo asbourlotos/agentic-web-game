@@ -4,23 +4,60 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="A garden puzzle for you and the echo that follows your footsteps.">
-<meta name="theme-color" content="#f6f0e3">
+<meta name="theme-color" content="#eeeee9">
 <title>Aftershift · Lantern Garden</title>
 <link rel="stylesheet" href="./style.css">
 </head>
 <body id="top">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
- <symbol id="i-lantern" viewBox="0 0 32 32"><path d="M12 8V6a4 4 0 0 1 8 0v2" fill="none" stroke="#543b27" stroke-width="2.2"/><rect x="7" y="8" width="18" height="20" rx="5" fill="#734f31"/><rect x="10" y="11" width="12" height="13" rx="3" fill="#ffe48e"/><path d="M16 14c0 3-3 3-3 6a3 3 0 0 0 6 0c0-1-1-3-3-6Z" fill="#e8863d"/><path d="M7 27h18" stroke="#543b27" stroke-linecap="round" stroke-width="3"/></symbol>
- <symbol id="i-echo" viewBox="0 0 32 32"><path d="M6 25v-9a10 10 0 0 1 20 0v9l-5-3-5 4-5-4Z" fill="#f2e9ff" stroke="#69558d" stroke-width="2.5" stroke-linejoin="round"/><circle cx="13" cy="15" r="1.4" fill="#53406f"/><circle cx="19" cy="15" r="1.4" fill="#53406f"/></symbol>
- <symbol id="i-circle" viewBox="0 0 32 32"><circle cx="16" cy="16" r="8" stroke="currentColor" stroke-width="3.4"/></symbol>
- <symbol id="i-diamond" viewBox="0 0 32 32"><path d="m16 6 10 10-10 10L6 16Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></symbol>
- <symbol id="i-moon" viewBox="0 0 32 32"><path d="M22 7A10 10 0 1 0 25 22 9 9 0 0 1 22 7Z" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/></symbol>
- <symbol id="i-sun" viewBox="0 0 32 32"><circle cx="16" cy="16" r="6" fill="#f6c563" stroke="currentColor" stroke-width="2"/><path d="M16 4v3m0 18v3M4 16h3m18 0h3M7.5 7.5l2 2m13 13 2 2m0-17-2 2m-13 13-2 2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
- <symbol id="i-door" viewBox="0 0 32 32"><path d="M7 28V13a9 9 0 0 1 18 0v15Z" fill="#aa7048" stroke="#623d2b" stroke-width="2"/><path d="M12 14v11m6-12v12" stroke="#d49b70" stroke-width="1.5"/><circle cx="20.5" cy="19" r="1.6" fill="#fff0a4"/></symbol>
- <symbol id="i-open" viewBox="0 0 32 32"><path d="M5 28V13a9 9 0 0 1 18 0v15Z" fill="#e2efbf" stroke="#456648" stroke-width="2"/><path d="m13 8 11-4v24l-11 2Z" fill="#70925e" stroke="#456648" stroke-width="1.6"/><circle cx="16" cy="19" r="1.2" fill="#f7efb0"/></symbol>
- <symbol id="i-exit" viewBox="0 0 32 32"><path d="M7 28V14a9 9 0 0 1 18 0v14m-19 0h20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M12 18h8m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
- <symbol id="i-bridge" viewBox="0 0 32 32"><path d="M6 6h20v20H6Z" fill="#cc9970" stroke="#784b34" stroke-width="2"/><path d="M6 11h20M6 16h20M6 21h20" stroke="#87573b" stroke-width="1.8"/><path d="M8 5v22M24 5v22" stroke="#603e2e" stroke-width="2.6" stroke-linecap="round"/></symbol>
- <symbol id="i-foot" viewBox="0 0 32 32"><path d="M9 15c-2 3-2 6 0 7 2 2 5 0 6-4 1-3 0-5-2-6-1 0-3 1-4 3Zm9-5c-1 4 0 6 2 7 3 0 5-2 5-6 0-3-1-5-3-5-2-1-3 1-4 4Z" fill="currentColor"/></symbol>
+ <defs>
+  <linearGradient id="lantern-brass" x2=".3" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#b18159"/><stop offset="1" stop-color="#79553e"/></linearGradient>
+  <radialGradient id="lantern-glass" cx=".4" cy=".7" r=".7"><stop stop-color="#fff8d3"/><stop offset=".61" stop-color="#ffdf98"/><stop offset="1" stop-color="#dda766"/></radialGradient>
+  <linearGradient id="ghost-veil" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#fffaff"/><stop offset=".6" stop-color="#e8e0f5"/><stop offset="1" stop-color="#b5a6ce"/></linearGradient>
+  <linearGradient id="door-wood" x2="0" y2="1"><stop stop-color="#c4a089"/><stop offset="1" stop-color="#9e7865"/></linearGradient>
+  <linearGradient id="door-light" x2="0" y2="1"><stop stop-color="#77948f"/><stop offset="1" stop-color="#d4e7d7"/></linearGradient>
+ </defs>
+ <symbol id="i-lantern" viewBox="0 0 32 32">
+  <ellipse cx="16" cy="28.3" rx="10" ry="1.8" fill="#695343" opacity=".22"/>
+  <path d="M12.4 7.3V6a3.6 3.6 0 0 1 7.2 0v1.3" fill="none" stroke="#775740" stroke-width="1.8"/>
+  <path d="M9 11.2 11.8 7h8.4l2.8 4.2-1.8 13.3 2.6 3.5H8.2l2.6-3.5Z" fill="url(#lantern-brass)" stroke="#6c4b3c" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M11.2 11.6h9.6l-1.2 12.3h-7.2Z" fill="url(#lantern-glass)"/>
+  <path d="M16.1 13.4c.6 2.9 3 4.1 3 6.3a3.1 3.1 0 0 1-6.2 0c0-2 2.5-3.8 3.2-6.3Z" fill="#d98757"/>
+  <path d="M16 18.2c.5 1 1.4 1.5 1.4 2.5a1.4 1.4 0 1 1-2.8 0c0-.9 1-1.7 1.4-2.5Z" fill="#fff3c2"/>
+  <path d="M9.6 11.2h12.8m-11.3 13h9.8" stroke="#74513b" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M11.8 26.2h8.4" stroke="#ddba85" stroke-width=".9" stroke-linecap="round"/>
+ </symbol>
+ <symbol id="i-echo" viewBox="0 0 32 32">
+  <ellipse cx="16" cy="28.7" rx="10" ry="1.5" fill="#665781" opacity=".17"/>
+  <path d="M5.2 22.6c1.6-2.3 1.4-3.9 1.4-7.2C6.6 8.7 11 5 16.8 5c5.7 0 9.1 4.1 9.1 10.5 0 3.7.9 6 2 7.2-2.8 3.5-4.6 1.1-6.5 1.1-1.7 0-2.5 3.3-5.4 2.8-2.1-.4-2.1-2.7-4.1-2.7-1.8 0-2.2 1.4-4.4 1.1-1-.2-1.8-1-2.3-2.4Z" fill="url(#ghost-veil)" stroke="#76648f" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M9.2 14.1c.5-3.8 2.7-6.3 5.5-6.6" fill="none" stroke="#fffcff" stroke-width="1.7" stroke-linecap="round"/>
+  <ellipse cx="13.2" cy="15.2" rx="1.25" ry="1.65" fill="#514461"/><ellipse cx="19.9" cy="15.2" rx="1.25" ry="1.65" fill="#514461"/>
+  <path d="M15.3 19.1q1.3 1.35 2.6 0" fill="none" stroke="#665674" stroke-width="1" stroke-linecap="round"/>
+  <path d="M10.3 18.7h1.4m10 0h1.4" stroke="#bb88ac" stroke-width="1.2" stroke-linecap="round" opacity=".76"/>
+ </symbol>
+ <symbol id="i-circle" viewBox="0 0 32 32"><circle cx="16" cy="16" r="8.1" stroke="currentColor" stroke-width="3"/></symbol>
+ <symbol id="i-diamond" viewBox="0 0 32 32"><path d="m16 6 10 10-10 10L6 16Z" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/></symbol>
+ <symbol id="i-moon" viewBox="0 0 32 32"><path d="M21.5 6.7A10 10 0 1 0 25.8 21a9.6 9.6 0 0 1-4.3-14.3Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></symbol>
+ <symbol id="i-sun" viewBox="0 0 32 32"><g stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><circle cx="16" cy="16" r="5.9" fill="#edd5a5"/><path d="M16 4.5v2.8m0 17.4v2.8M4.5 16h2.8m17.4 0h2.8m-19.7-8.2 2 2m12.4 12.4 2 2m0-16.4-2 2m-12.4 12.4-2 2"/></g></symbol>
+ <symbol id="i-door" viewBox="0 0 32 32">
+  <path d="M5.8 27.8V14a10.2 10.2 0 0 1 20.4 0v13.8Z" fill="#b2aaa0" stroke="#736873" stroke-width="1.2"/>
+  <path d="M9 27.6V14a7 7 0 0 1 14 0v13.6Z" fill="url(#door-wood)" stroke="#786052" stroke-width="1.15"/>
+  <path d="M13 12.9v11.5m5.1-13.6v13.6" stroke="#836353" stroke-width=".8" opacity=".72"/>
+  <circle cx="19.9" cy="20.6" r="1.4" fill="#f8e3ae" stroke="#846c51" stroke-width=".55"/>
+  <path d="M5 28h22" stroke="#746970" stroke-width="1.7" stroke-linecap="round"/>
+ </symbol>
+ <symbol id="i-open" viewBox="0 0 32 32">
+  <path d="M5.8 27.8V14a10.2 10.2 0 0 1 20.4 0v13.8Z" fill="#aab6af" stroke="#58736d" stroke-width="1.2"/>
+  <path d="M9 27.6V14a7 7 0 0 1 14 0v13.6Z" fill="url(#door-light)" stroke="#55716a" stroke-width="1.15"/>
+  <path d="M13.8 14.5 8.3 11.8v15.6l5.5 2.9Z" fill="#9b7a67" stroke="#745d53" stroke-width="1"/>
+  <path d="M16 24.9h5m-3-1.6h1.7" stroke="#e6efdf" stroke-width="1.2" stroke-linecap="round"/>
+ </symbol>
+ <symbol id="i-exit" viewBox="0 0 32 32">
+  <path d="M6.7 27.4v-13a9.3 9.3 0 0 1 18.6 0v13Z" fill="#fff" fill-opacity=".27" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M11.6 18.1h8.6m-3.4-3.4 3.4 3.4-3.4 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+ </symbol>
+ <symbol id="i-bridge" viewBox="0 0 32 32"><path d="M7.1 6.1h17.8v19.8H7.1Z" rx="2" fill="#cdb69a" stroke="#786655" stroke-width="1.15"/><path d="M7.3 11h17.4m-17.4 5h17.4m-17.4 5h17.4" stroke="#ad9276" stroke-width="1.2"/><path d="M8.4 5.1v21.8m15.2-21.8v21.8" stroke="#8c745e" stroke-width="2.1" stroke-linecap="round"/></symbol>
+ <symbol id="i-foot" viewBox="0 0 32 32"><path d="M8 18c0-3 2-5 4.1-4.4 2.6.7 2.1 3.5 1.3 5.8-.7 2.3-2.7 4.6-4.5 3.9C7.4 22.7 7.6 20 8 18Zm10.8-6.8c.5-3 2.5-5.2 4.5-4.3 2.2 1 1.8 3.4 1 5.7-.7 2.1-2.4 4.2-4.1 3.7-1.4-.4-1.9-2.7-1.4-5.1Z" fill="currentColor"/></symbol>
 </svg>
 <header class="mast">
  <a class="brand" href="#top"><svg aria-hidden="true"><use href="#i-lantern"/></svg> Aftershift</a>
@@ -29,13 +66,47 @@
 <main>
  <section class="hero">
   <div class="hero-copy"><p class="kicker">A puzzle about following your own footsteps</p><h1>Lantern Garden</h1><p>You carry the lantern. Your little echo follows the path you took a few turns ago. Work together to open the way.</p></div>
-  <svg class="garden-art" viewBox="0 0 424 190" aria-hidden="true">
-   <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#273550"/><stop offset="1" stop-color="#6c607e"/></linearGradient><clipPath id="frame"><rect x="1" y="1" width="422" height="188" rx="26"/></clipPath></defs>
-   <g clip-path="url(#frame)"><rect width="424" height="190" fill="url(#sky)"/><circle cx="333" cy="48" r="27" fill="#fae6af"/><circle cx="344" cy="40" r="24" fill="#303a55"/>
-    <path d="M0 136Q59 69 132 125Q198 159 251 126Q344 85 424 121V190H0" fill="#627267"/><path d="M0 151q68-35 120-10t125-8q93-28 179 8v49H0" fill="#374f48"/><path d="M-20 197q135-55 203-32q63 21 115-11q42-25 111-15" fill="none" stroke="#d5a882" stroke-width="23" stroke-linecap="round"/>
-    <path d="M313 140v-38a28 28 0 0 1 56 0v38Z" fill="#3b3252" stroke="#c3a8bc" stroke-width="6"/><path d="M325 139v-35a16 16 0 0 1 32 0v35Z" fill="#f6ca87"/><path d="M342 88v48m-14-28h29" stroke="#a56960" stroke-width="2"/>
-    <g fill="#fee2a0"><circle cx="52" cy="74" r="2.5"/><circle cx="113" cy="106" r="2"/><circle cx="153" cy="62" r="3"/><circle cx="233" cy="95" r="2.5"/><circle cx="276" cy="65" r="2"/><circle cx="387" cy="103" r="2.5"/><path d="m190 39 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/></g>
-    <use href="#i-lantern" x="194" y="115" width="46" height="46"/><use href="#i-echo" x="126" y="126" width="39" height="39"/>
+  <svg class="garden-art" viewBox="0 0 500 240" aria-hidden="true">
+   <defs>
+    <linearGradient id="garden-sky" x2="0" y2="1"><stop stop-color="#596980"/><stop offset=".6" stop-color="#afa7b9"/><stop offset="1" stop-color="#dec9c5"/></linearGradient>
+    <linearGradient id="garden-ground" x2="0" y2="1"><stop stop-color="#80908a"/><stop offset="1" stop-color="#4d6666"/></linearGradient>
+    <linearGradient id="garden-path" x1="0" y1=".9" x2="1" y2="0"><stop stop-color="#a99f9e"/><stop offset="1" stop-color="#ded0bd"/></linearGradient>
+    <radialGradient id="garden-glow"><stop stop-color="#fff0bd" stop-opacity=".69"/><stop offset=".54" stop-color="#f5d8a0" stop-opacity=".25"/><stop offset="1" stop-color="#f5d8a0" stop-opacity="0"/></radialGradient>
+    <clipPath id="garden-frame"><rect width="500" height="240" rx="19"/></clipPath>
+    <g id="botanical" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round">
+     <path d="M0 0q-2-16-14-29M0 0q4-20 15-38M0 0l-1-40"/>
+     <path d="M-10-24q-11 0-10-8 7 0 10 8Zm17 5q9-6 13-1-6 5-13 1Zm-8-11q-8-3-8-10 6 0 8 10Zm13 0q12-2 12-9-8 1-12 9Z" fill="currentColor" stroke="none"/>
+    </g>
+    <g id="flower"><path d="M0 0q4-13 3-24" fill="none" stroke="#7a9390" stroke-width="1.3"/><path d="M0-16q-7-5-9-2 2 6 9 2Z" fill="#8ea2a0"/><path d="M3-23c-7 0-7-6-3-4 0-5 6-5 7 0 4-2 6 2 2 4-2 2-5 2-6 0Z" fill="#b9a9bf"/><circle cx="4" cy="-25" r="1" fill="#e6d4b3"/></g>
+   </defs>
+   <g clip-path="url(#garden-frame)">
+    <path d="M0 0h500v240H0Z" fill="url(#garden-sky)"/>
+    <circle cx="366" cy="61" r="65" fill="url(#garden-glow)" opacity=".66"/>
+    <path d="M376 33a26 26 0 1 0 11 39 24 24 0 0 1-11-39Z" fill="#f4e5cb"/>
+    <g fill="#f7e9d7" opacity=".76"><circle cx="61" cy="46" r="1.5"/><circle cx="109" cy="70" r="1.4"/><circle cx="146" cy="31" r="1"/><circle cx="273" cy="28" r="1.3"/><circle cx="432" cy="38" r="1.3"/><circle cx="452" cy="84" r="1.3"/><path d="m211 43 1.7 5.2 5.1 1.8-5.1 1.7-1.7 5.2-1.8-5.2-5.1-1.7 5.1-1.8Z"/><path d="m306 69 1 3.5 3.6 1-3.6 1-1 3.5-1.2-3.5-3.6-1 3.6-1Z"/></g>
+    <path d="M0 115C55 64 108 86 172 120s111 8 163-13 119-22 165 15v118H0Z" fill="#90959e"/>
+    <path d="M0 137c75-18 106-39 182-21s115 38 192 7 112-17 126 3v114H0Z" fill="#a9a8af" opacity=".65"/>
+    <path d="M0 142c63-20 122-3 169 19 67 31 108 22 158-3 45-23 125-17 173-7v89H0Z" fill="url(#garden-ground)"/>
+    <g fill="none" stroke="#d4cbcc" stroke-width="1" opacity=".4" stroke-linecap="round"><path d="M44 124q37-10 81-8m-11 18q24-1 48 5m98 9q26-1 48-9m111-5q19-3 41-1"/><path d="M16 130h17m213 19h10m91-22h16"/></g>
+    <path d="M13 240c75-49 123-57 215-39 61 12 78 2 104-17 17-13 33-19 56-21l21 7c-47 8-50 32-88 50-37 17-69 11-120 2-49-9-82-3-113 18Z" fill="url(#garden-path)"/>
+    <path d="M96 226c43-13 69-11 112-4m61-2c26 2 43-5 60-15m16-12 17-10" fill="none" stroke="#f0dfce" stroke-width="1.4" opacity=".6" stroke-linecap="round"/>
+    <g transform="translate(363 96)">
+     <circle cx="36" cy="38" r="58" fill="url(#garden-glow)" opacity=".6"/>
+     <path d="M4 71h65M9 68V35a27 27 0 0 1 54 0v33" fill="#6b6e80" stroke="#a49ba3" stroke-width="3" stroke-linejoin="round"/>
+     <path d="M16 68V35a20 20 0 0 1 40 0v33Z" fill="#e5c29b" stroke="#726171" stroke-width="1.8"/>
+     <path d="M19 67V39a17 17 0 0 1 34 0v28Z" fill="#eacfae"/>
+     <path d="M36 22v44m-16-28h32m-32 17h32m-22-32 6 8 6-8" fill="none" stroke="#a3807e" stroke-width="1.1"/>
+     <path d="m9 42 6 0m-6 10 6 0m-6 10 6 0m43-20h5m-5 10h5m-5 10h5m-8-37 4-3m-43 3-4-3m23-7V8" stroke="#c0aeb0" stroke-width="1.15"/>
+     <path d="M14 70h43m-48 6h54" stroke="#c0b29d" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g style="color:#455b60"><use href="#botanical" transform="translate(18 227) scale(1.3)"/><use href="#botanical" transform="translate(470 214) scale(1.6)"/><use href="#botanical" transform="translate(439 167) scale(.7)"/><use href="#botanical" transform="translate(88 183) scale(.72)"/></g>
+    <g style="color:#788f8b"><use href="#botanical" transform="translate(37 224) scale(.75)"/><use href="#botanical" transform="translate(455 230) scale(.8)"/><use href="#botanical" transform="translate(117 230) scale(.45)"/></g>
+    <use href="#flower" transform="translate(55 205)"/><use href="#flower" transform="translate(63 198) scale(.71)"/><use href="#flower" transform="translate(447 205) scale(1.25)"/><use href="#flower" transform="translate(456 188) scale(.73)"/>
+    <g fill="#f6e0b7"><circle cx="95" cy="168" r="1.65"/><circle cx="119" cy="155" r="1.2"/><circle cx="300" cy="166" r="1.55"/><circle cx="328" cy="150" r="1.1"/><circle cx="430" cy="184" r="1.6"/></g>
+    <circle cx="244" cy="178" r="49" fill="url(#garden-glow)" opacity=".72"/>
+    <use href="#i-echo" x="152" y="155" width="47" height="47"/>
+    <use href="#i-lantern" x="221" y="151" width="49" height="49"/>
+    <rect x="6" y="6" width="488" height="228" rx="14" fill="none" stroke="#f5e8da" stroke-opacity=".31"/>
    </g>
   </svg>
  </section>
